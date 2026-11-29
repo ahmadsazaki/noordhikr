@@ -260,6 +260,15 @@ body.lite .jewel{transition-duration:.35s,.3s,.3s}
   .today [data-i18n=today]{display:none}
   .today:before{content:"◎ ";color:var(--gold)}
 }
+
+.dhikrwrap{grid-area:dhikr;position:relative;min-width:0}
+.dhikrwrap .dhikr{grid-area:auto}
+.fullbtn{position:absolute;top:10px;inset-inline-end:2px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--gold2);font-size:15px;display:grid;place-items:center;font-family:var(--serif)}
+.fullbtn[hidden]{display:none}
+.flink{display:block;margin-top:6px;color:var(--gold2);font-size:11px;text-align:center;text-decoration:underline;text-underline-offset:3px}
+.fullar{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","Traditional Arabic",serif;direction:rtl;font-size:26px;line-height:2.1;color:var(--gold2);text-align:center;margin:10px 0 14px}
+.fh{font:600 11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
+.fp{margin:0;line-height:1.7;font-size:13.5px}
 </style>
 </head>
 <body data-gem="emerald">
@@ -286,11 +295,11 @@ body.lite .jewel{transition-duration:.35s,.3s,.3s}
     <button class="ib" id="soundBtn" data-i18n-aria="s_sound">♪</button>
   </header>
 
-  <button class="dhikr" id="dhikrBtn" data-i18n-aria="libTitle">
+  <div class="dhikrwrap"><button class="dhikr" id="dhikrBtn" data-i18n-aria="libTitle">
     <div class="arabic" id="activeArabic" lang="ar"></div>
     <div class="dname" id="activeName"></div>
     <div class="dmean" id="activeMeaning"></div>
-  </button>
+  </button><button class="fullbtn" id="fullBtn" data-i18n-aria="readFull" hidden>❝</button></div>
 
   <section class="countrow">
     <div class="count" aria-live="polite"><span id="count">0</span><small>/ <span id="targetLabel">33</span></small></div>
@@ -344,9 +353,24 @@ const standard=[
 {id:"salawat",name:"Salawat upon the Prophet ﷺ",ar:"اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",tr:"Allahumma salli 'ala Muhammad",en:"O Allah, send blessings upon Muhammad",ms:"Ya Allah, limpahkanlah selawat ke atas Muhammad",cat:"Selawat",target:100,ref:"Qur'an 33:56"},
 {id:"hawq",name:"La hawla wa la quwwata illa billah",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",tr:"La hawla wa la quwwata illa billah",en:"There is no power nor strength except through Allah",ms:"Tiada daya dan kekuatan melainkan dengan Allah",cat:"Tasbih",target:33,ref:"Sahih al-Bukhari 6384"},
 {id:"hasb",name:"Hasbunallahu wa ni'mal wakeel",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal wakeel",en:"Allah is sufficient for us, and He is the best disposer of affairs",ms:"Cukuplah Allah bagi kami, dan Dialah sebaik-baik pelindung",cat:"Dua",target:33,ref:"Qur'an 3:173"},
-{id:"sayyid",name:"Sayyidul Istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ",tr:"Allahumma anta Rabbi la ilaha illa Anta…",en:"The master supplication for seeking forgiveness (full text available in references)",ms:"Penghulu istighfar (teks penuh terdapat dalam rujukan)",cat:"Istighfar",target:1,ref:"Sahih al-Bukhari 6306"},
+{id:"sayyid",name:"Sayyidul Istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ",tr:"Allahumma anta Rabbi la ilaha illa Anta…",en:"The master supplication for seeking forgiveness",ms:"Penghulu istighfar",cat:"Istighfar",target:1,ref:"Sahih al-Bukhari 6306"},
 {id:"kursi",name:"Ayatul Kursi",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",tr:"Allahu la ilaha illa Huwal-Hayyul-Qayyum…",en:"Verse of the Throne (Qur'an 2:255)",ms:"Ayat Kursi (Al-Baqarah 2:255)",cat:"Dua",target:1,ref:"Qur'an 2:255"}
 ];
+// full texts for longer items (Qur'an 2:255 and Sahih al-Bukhari 6306). Translations are plain-language renderings; please have them reviewed.
+const FULL={
+sayyid:{
+ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَىٰ عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+tr:"Allahumma anta Rabbi, la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bi ni'matika 'alayya, wa abu'u laka bi dhanbi faghfir li, fa innahu la yaghfirudh-dhunuba illa anta.",
+en:"O Allah, You are my Lord; there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil I have done. I acknowledge Your favour upon me, and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+ms:"Ya Allah, Engkaulah Tuhanku; tiada tuhan melainkan Engkau. Engkau telah menciptakan aku dan aku hamba-Mu, dan aku berada di atas perjanjian dan janji-Mu sekadar kemampuanku. Aku berlindung kepada-Mu daripada keburukan apa yang telah aku lakukan. Aku mengakui nikmat-Mu ke atasku dan aku mengakui dosaku, maka ampunilah aku, kerana sesungguhnya tiada yang mengampunkan dosa melainkan Engkau."},
+kursi:{
+ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+tr:"Allahu la ilaha illa huwal-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay'in min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa huwal-'Aliyyul-'Azim.",
+en:"Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who is there that can intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and preserving them does not weary Him. And He is the Most High, the Most Great.",
+ms:"Allah, tiada tuhan melainkan Dia, Yang Maha Hidup, Yang Maha Berdiri Sendiri. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Siapakah yang dapat memberi syafaat di sisi-Nya melainkan dengan izin-Nya? Dia mengetahui apa yang ada di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak meliputi sesuatu pun daripada ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan memelihara keduanya tidak memberatkan-Nya. Dan Dialah Yang Maha Tinggi, Yang Maha Agung."}
+};
+standard.forEach(d=>{if(FULL[d.id])d.full=FULL[d.id]});
+const hasFull=d=>!!(d&&(d.full||d.fullText));
 const ROUT=[
   {id:"after",steps:[["sub",33],["hamd",33],["akbar",34]]},
   {id:"hundreds",steps:[["tahlil",100],["ist",100],["salawat",100]]}
@@ -442,6 +466,7 @@ r_after:["After prayer","Selepas solat","بعد الصلاة"],r_hundreds:["Thre
 rtStart:["Start","Mula","ابدأ"],rtNew:["＋ Build a routine","＋ Bina rutin","＋ ابنِ ورودًا"],rtLeave:["Leave routine","Keluar rutin","مغادرة الورد"],
 rtNext:["Next:","Seterusnya:","التالي:"],rtDone:["Routine complete","Rutin selesai","اكتمل الورد"],rtName:["Routine name","Nama rutin","اسم الورد"],
 rtAdd:["＋ Add step","＋ Tambah langkah","＋ أضف خطوة"],rtSave:["Save routine","Simpan rutin","حفظ الورد"],rtEnded:["Routine ended","Rutin ditamatkan","انتهى الورد"],
+readFull:["Read full text","Baca teks penuh","اقرأ النص الكامل"],f_full:["Full text (optional)","Teks penuh (pilihan)","النص الكامل (اختياري)"],fullTr:["Transliteration","Transliterasi","النطق اللاتيني"],fullMean:["Meaning","Maksud","المعنى"],startThis:["Count this dhikr","Kira zikir ini","عدّ هذا الذكر"],
 rtBuild:["Build a routine","Bina rutin","ابنِ ورودًا"],rtStep:["Step","Langkah","الخطوة"]
 };
 let LANG=0;
@@ -1020,6 +1045,7 @@ function renderDhikr(){
   $("activeArabic").textContent=d.ar||"ذِكْر";
   $("activeName").textContent=d.name;
   $("activeMeaning").textContent=meaningOf(d);
+  $("fullBtn").hidden=!hasFull(d);
 }
 
 function selectDhikr(id){
@@ -1122,7 +1148,8 @@ function openSheet(html){body.innerHTML=html;bd.classList.add("show");$("sheet")
 function closeSheet(){bd.classList.remove("show")}
 bd.addEventListener("click",e=>{if(e.target===bd)closeSheet()});
 body.addEventListener("click",e=>{
-  const x=e.target.closest("[data-close],[data-go],[data-pick],[data-tab],[data-target],[data-gemset],[data-start],[data-del],[data-rbdel]");if(!x)return;
+  const x=e.target.closest("[data-full],[data-close],[data-go],[data-pick],[data-tab],[data-target],[data-gemset],[data-start],[data-del],[data-rbdel]");if(!x)return;
+  if(x.dataset.full){fullSheet(x.dataset.full);return}
   if(x.hasAttribute("data-close"))closeSheet();
   else if(x.dataset.go)go[x.dataset.go]();
   else if(x.dataset.pick){if(selectDhikr(x.dataset.pick))closeSheet()}
@@ -1137,7 +1164,7 @@ body.addEventListener("click",e=>{
 function menuSheet(){
   const it=(k,i,l)=>`<button class="mi" data-go="${k}"><span>${i}</span>${t(l)}</button>`;
   openSheet(`<h2>NOOR</h2><p class="sub">${t("tagline")}</p>
-    ${it("library","☷","m_library")}${it("routines","⟳","m_routines")}${it("progress","▦","m_progress")}${it("goal","◎","m_goal")}${it("journey","☾","m_journey")}
+    ${hasFull(current())?`<button class="mi" data-full="${current().id}"><span>❝</span>${t("readFull")}</button>`:""}${it("library","☷","m_library")}${it("routines","⟳","m_routines")}${it("progress","▦","m_progress")}${it("goal","◎","m_goal")}${it("journey","☾","m_journey")}
     ${it("journal","✎","m_journal")}${it("box","✧","m_box")}${it("history","◷","m_history")}${it("backup",backupDue()?"●":"⇅","m_backup")}
     ${it("settings","⚙","m_settings")}${it("fullscreen","⛶","m_fullscreen")}${deferredInstall?it("install","⇩","m_install"):""}
     <div class="acts"><button class="btn" data-close>${t("close")}</button></div>`);
@@ -1148,8 +1175,16 @@ function librarySheet(cat){
   const list=allDhikr().filter(d=>activeCat==="All"||d.cat===activeCat||(activeCat==="Custom"&&d.custom));
   openSheet(`<h2>${t("libTitle")}</h2>
     <div class="tabs">${cats.map(c=>`<button class="tab${c===activeCat?" on":""}" data-tab="${c}">${t("c_"+c)}</button>`).join("")}</div>
-    <div class="lib">${list.map(d=>`<button class="card${d.id===state.active?" sel":""}" data-pick="${d.id}"><div class="arabic" lang="ar">${esc(d.ar)||"ذِكْر"}</div><strong>${esc(d.name)}</strong><small>${esc([meaningOf(d),fmt(d.target)].filter(Boolean).join(" · "))}</small>${d.ref&&d.ref!=="General dhikr"?`<small class="ref">${esc(d.ref)}</small>`:""}</button>`).join("")||`<p class="sub">${t("noCustom")}</p>`}</div>
+    <div class="lib">${list.map(d=>`<button class="card${d.id===state.active?" sel":""}" data-pick="${d.id}"><div class="arabic" lang="ar">${esc(d.ar)||"ذِكْر"}</div><strong>${esc(d.name)}</strong><small>${esc([meaningOf(d),fmt(d.target)].filter(Boolean).join(" · "))}</small>${d.ref&&d.ref!=="General dhikr"?`<small class="ref">${esc(d.ref)}</small>`:""}${hasFull(d)?`<span class="flink" role="button" data-full="${d.id}">${t("readFull")} ›</span>`:""}</button>`).join("")||`<p class="sub">${t("noCustom")}</p>`}</div>
     <div class="acts"><button class="btn" data-go="addDhikr">${t("addCustom")}</button><button class="btn" data-close>${t("close")}</button></div>`);
+}
+function fullSheet(id){
+  const d=allDhikr().find(x=>x.id===id)||current();
+  const f=d.full,body=f
+    ?`<div class="fullar" lang="ar">${esc(f.ar)}</div><h3 class="fh">${t("fullTr")}</h3><p class="fp" dir="ltr">${esc(f.tr)}</p>${LANG===2?"":`<h3 class="fh">${t("fullMean")}</h3><p class="fp">${esc(LANG===1?(f.ms||f.en):f.en)}</p>`}`
+    :`<div class="fullar" lang="ar">${esc(d.fullText||"").replace(/\n/g,"<br>")}</div>`;
+  openSheet(`<h2>${esc(d.name)}</h2>${d.ref&&d.ref!=="General dhikr"?`<p class="sub">${esc(d.ref)}</p>`:""}${body}
+    <div class="acts"><button class="btn" data-close>${t("close")}</button>${d.id!==state.active?`<button class="btn primary" data-pick="${d.id}">${t("startThis")}</button>`:""}</div>`);
 }
 function targetSheet(){
   openSheet(`<h2>${t("targetTitle")}</h2><p class="sub">${t("targetSub")}</p>
@@ -1215,12 +1250,13 @@ function addDhikrSheet(){
     <div class="field"><label>${t("f_tr")}</label><input id="newTrans"></div>
     <div class="field"><label>${t("f_mean")}</label><input id="newMeaning"></div>
     <div class="field"><label>${t("f_src")}</label><input id="newRef"></div>
+    <div class="field"><label>${t("f_full")}</label><textarea id="newFull" dir="auto"></textarea></div>
     <div class="field"><label>${t("f_cat")}</label><select id="newCat">${["Tasbih","Istighfar","Tahlil","Selawat","Dua"].map(c=>`<option value="${c}">${t("c_"+c)}</option>`).join("")}</select></div>
     <div class="field"><label>${t("f_target")}</label><input id="newTarget" type="number" min="1" max="10000" value="33"></div>
     <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="createDhikr">${t("addDhikr")}</button></div>`);
   $("createDhikr").onclick=()=>{
     const name=$("newName").value.trim();if(!name){toast(t("enterName"));return}
-    const d={id:"custom_"+Date.now(),name,ar:$("newArabic").value.trim(),tr:$("newTrans").value.trim(),en:$("newMeaning").value.trim(),ref:$("newRef").value.trim(),cat:$("newCat").value,
+    const d={id:"custom_"+Date.now(),name,ar:$("newArabic").value.trim(),tr:$("newTrans").value.trim(),en:$("newMeaning").value.trim(),ref:$("newRef").value.trim(),fullText:$("newFull").value.trim(),cat:$("newCat").value,
       target:Math.max(1,Math.min(10000,Number($("newTarget").value)||33)),custom:true};
     state.custom.push(d);persist();closeSheet();selectDhikr(d.id);
   };
@@ -1340,6 +1376,7 @@ function bind(){
   $("menuBtn").onclick=menuSheet;
   $("dhikrBtn").onclick=()=>librarySheet(activeCat);
   $("targetBtn").onclick=targetSheet;
+  $("fullBtn").onclick=()=>fullSheet(state.active);
   $("routineChip").onclick=()=>{draft=null;routinesSheet()};
   $("gemBtn").onclick=()=>{
     const list=[...ownedGems(),"mixed"];state.gem=list[(list.indexOf(state.gem)+1)%list.length];
