@@ -269,6 +269,22 @@ body.lite .jewel{transition-duration:.35s,.3s,.3s}
 .fullar{font-family:"Noto Naskh Arabic","Amiri","Scheherazade New","Geeza Pro","Traditional Arabic",serif;direction:rtl;font-size:26px;line-height:2.1;color:var(--gold2);text-align:center;margin:10px 0 14px}
 .fh{font:600 11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:14px 0 4px}
 .fp{margin:0;line-height:1.7;font-size:13.5px}
+
+.m-carnelian{--hi:#ffe9d0;--c1:#ffb078;--c2:#f07a3a;--c3:#d4551f;--c4:#9c3410;--c5:#5e1d08;--glow:#ff8a4d}
+.m-turquoise{--hi:#e6fffb;--c1:#8ff3e6;--c2:#3fd0c4;--c3:#1fa6a0;--c4:#12726f;--c5:#0a4745;--glow:#46e3d6}
+.m-lapis{--hi:#dfe6ff;--c1:#6f86e8;--c2:#3350c4;--c3:#1f33a0;--c4:#131f72;--c5:#0a1048;--glow:#4a66ff}
+.m-jade{--hi:#f0fff4;--c1:#bfe8c4;--c2:#8fd09c;--c3:#5fae72;--c4:#3d8050;--c5:#25522f;--glow:#7fdc96}
+.m-moonstone{--hi:#ffffff;--c1:#f4f8ff;--c2:#dfe8f8;--c3:#bccae6;--c4:#93a4c8;--c5:#6a7aa0;--glow:#cfe0ff}
+body[data-gem=carnelian]{--accent:#ff8a4d}body[data-gem=turquoise]{--accent:#46e3d6}body[data-gem=lapis]{--accent:#4a66ff}
+body[data-gem=jade]{--accent:#7fdc96}body[data-gem=moonstone]{--accent:#cfe0ff}body[data-gem=mixedstones]{--accent:#d9bb75}
+
+.jb .jart{position:relative;display:grid;place-items:center}
+.jb.lock svg{filter:grayscale(1) brightness(1.7) contrast(.7) opacity(.42)}
+.jb.lock b{color:var(--muted)}.jb.lock small{color:var(--gold);font-weight:600}
+.nextu{display:flex;gap:14px;align-items:center;margin:10px 0 4px;padding:12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035)}
+.nextu>svg{width:56px;height:56px;flex:none;filter:grayscale(.7) brightness(1.3) opacity(.7)}
+.nextu>div{flex:1;display:grid;gap:5px;min-width:0}.nextu small{font-size:11px;color:var(--muted)}.nextu b{font-size:14px}
+.fh .cc{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);margin-inline-start:6px;letter-spacing:0;text-transform:none}
 </style>
 </head>
 <body data-gem="emerald">
@@ -340,7 +356,10 @@ const $=id=>document.getElementById(id);
 const STORE="noor_dhikr_single_html_v1";
 const BASE=["emerald","sapphire","ruby","amethyst","diamond"];
 const RARE=[{id:"morganite",at:500},{id:"citrine",at:1000},{id:"starsapphire",at:5000},{id:"opal",at:10000}];
-const GEMS=[...BASE,...RARE.map(r=>r.id),"mixed"];
+const STONES=[{id:"carnelian",at:250},{id:"turquoise",at:750},{id:"lapis",at:1500},{id:"jade",at:3000},{id:"moonstone",at:6000}];
+const UNLOCKS=[...RARE,...STONES];
+const STONE_IDS=STONES.map(s=>s.id);
+const GEMS=[...BASE,...RARE.map(r=>r.id),"mixed",...STONE_IDS,"mixedstones"];
 const LANGS=["en","ms","ar"];
 const LOCALES={en:"en-US",ms:"ms-MY",ar:"ar-EG"};
 
@@ -354,7 +373,8 @@ const standard=[
 {id:"hawq",name:"La hawla wa la quwwata illa billah",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",tr:"La hawla wa la quwwata illa billah",en:"There is no power nor strength except through Allah",ms:"Tiada daya dan kekuatan melainkan dengan Allah",cat:"Tasbih",target:33,ref:"Sahih al-Bukhari 6384"},
 {id:"hasb",name:"Hasbunallahu wa ni'mal wakeel",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal wakeel",en:"Allah is sufficient for us, and He is the best disposer of affairs",ms:"Cukuplah Allah bagi kami, dan Dialah sebaik-baik pelindung",cat:"Dua",target:33,ref:"Qur'an 3:173"},
 {id:"sayyid",name:"Sayyidul Istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ",tr:"Allahumma anta Rabbi la ilaha illa Anta…",en:"The master supplication for seeking forgiveness",ms:"Penghulu istighfar",cat:"Istighfar",target:1,ref:"Sahih al-Bukhari 6306"},
-{id:"kursi",name:"Ayatul Kursi",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",tr:"Allahu la ilaha illa Huwal-Hayyul-Qayyum…",en:"Verse of the Throne (Qur'an 2:255)",ms:"Ayat Kursi (Al-Baqarah 2:255)",cat:"Dua",target:1,ref:"Qur'an 2:255"}
+{id:"kursi",name:"Ayatul Kursi",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",tr:"Allahu la ilaha illa Huwal-Hayyul-Qayyum…",en:"Verse of the Throne (Qur'an 2:255)",ms:"Ayat Kursi (Al-Baqarah 2:255)",cat:"Dua",target:1,ref:"Qur'an 2:255"},
+{id:"rabbana",name:"Rabbana Atina Fid-Dunya Hasanah",ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",tr:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",en:"Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",ms:"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka.",cat:"Dua",target:10,ref:"Al-Quran, Surah Al-Baqarah (2:201)"}
 ];
 // full texts for longer items (Qur'an 2:255 and Sahih al-Bukhari 6306). Translations are plain-language renderings; please have them reviewed.
 const FULL={
@@ -367,7 +387,12 @@ kursi:{
 ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
 tr:"Allahu la ilaha illa huwal-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi-shay'in min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa huwal-'Aliyyul-'Azim.",
 en:"Allah — there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and whatever is on the earth. Who is there that can intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Throne extends over the heavens and the earth, and preserving them does not weary Him. And He is the Most High, the Most Great.",
-ms:"Allah, tiada tuhan melainkan Dia, Yang Maha Hidup, Yang Maha Berdiri Sendiri. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Siapakah yang dapat memberi syafaat di sisi-Nya melainkan dengan izin-Nya? Dia mengetahui apa yang ada di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak meliputi sesuatu pun daripada ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan memelihara keduanya tidak memberatkan-Nya. Dan Dialah Yang Maha Tinggi, Yang Maha Agung."}
+ms:"Allah, tiada tuhan melainkan Dia, Yang Maha Hidup, Yang Maha Berdiri Sendiri. Dia tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Siapakah yang dapat memberi syafaat di sisi-Nya melainkan dengan izin-Nya? Dia mengetahui apa yang ada di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak meliputi sesuatu pun daripada ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi, dan memelihara keduanya tidak memberatkan-Nya. Dan Dialah Yang Maha Tinggi, Yang Maha Agung."},
+rabbana:{
+ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+tr:"Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'adhaban-nar.",
+en:"Our Lord, grant us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+ms:"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan peliharalah kami daripada azab neraka."}
 };
 standard.forEach(d=>{if(FULL[d.id])d.full=FULL[d.id]});
 const hasFull=d=>!!(d&&(d.full||d.fullText));
@@ -467,6 +492,9 @@ rtStart:["Start","Mula","ابدأ"],rtNew:["＋ Build a routine","＋ Bina rutin
 rtNext:["Next:","Seterusnya:","التالي:"],rtDone:["Routine complete","Rutin selesai","اكتمل الورد"],rtName:["Routine name","Nama rutin","اسم الورد"],
 rtAdd:["＋ Add step","＋ Tambah langkah","＋ أضف خطوة"],rtSave:["Save routine","Simpan rutin","حفظ الورد"],rtEnded:["Routine ended","Rutin ditamatkan","انتهى الورد"],
 readFull:["Read full text","Baca teks penuh","اقرأ النص الكامل"],f_full:["Full text (optional)","Teks penuh (pilihan)","النص الكامل (اختياري)"],fullTr:["Transliteration","Transliterasi","النطق اللاتيني"],fullMean:["Meaning","Maksud","المعنى"],startThis:["Count this dhikr","Kira zikir ini","عدّ هذا الذكر"],
+stonesTitle:["Polished stones","Batu digilap","أحجار مصقولة"],newStone:["New stone unlocked:","Batu baharu dibuka:","حجر جديد مفتوح:"],needTwo:["Needs 2 stones","Perlu 2 batu","يتطلب حجرين"],
+g_carnelian:["Carnelian","Akik merah","عقيق"],g_turquoise:["Turquoise","Pirus","فيروز"],g_lapis:["Lapis lazuli","Lapis lazuli","لازورد"],g_jade:["Jade","Jed","يشم"],g_moonstone:["Moonstone","Batu bulan","حجر القمر"],g_mixedstones:["Stone mix","Campuran batu","مزيج الأحجار"],
+nextUnlock:["Next unlock","Pembukaan seterusnya","الفتح التالي"],gemsTitle:["Gems","Permata","جواهر"],allUnlocked:["Everything unlocked","Semua telah dibuka","تم فتح كل شيء"],
 rtBuild:["Build a routine","Bina rutin","ابنِ ورودًا"],rtStep:["Step","Langkah","الخطوة"]
 };
 let LANG=0;
@@ -495,8 +523,8 @@ function normalize(o){
     if(st.count)st.daily[todayKey()]=(st.daily[todayKey()]||0)+st.count;
   }
   const keys=Object.keys(st.daily).sort();if(keys.length>400)keys.slice(0,keys.length-400).forEach(k=>delete st.daily[k]);
-  RARE.forEach(r=>{if(st.lifetime>=r.at&&!st.owned.includes(r.id))st.owned.push(r.id)});
-  if(!GEMS.includes(st.gem)||(RARE.some(r=>r.id===st.gem)&&!st.owned.includes(st.gem)))st.gem="emerald";
+  UNLOCKS.forEach(r=>{if(st.lifetime>=r.at&&!st.owned.includes(r.id))st.owned.push(r.id)});
+  if(!GEMS.includes(st.gem)||(UNLOCKS.some(r=>r.id===st.gem)&&!st.owned.includes(st.gem))||(st.gem==="mixedstones"&&STONE_IDS.filter(x=>st.owned.includes(x)).length<2))st.gem="emerald";
   if(!["auto","high","lite"].includes(st.quality))st.quality="auto";
   return st;
 }
@@ -519,9 +547,14 @@ const allDhikr=()=>[...standard,...state.custom];
 const current=()=>allDhikr().find(d=>d.id===state.active)||standard[0];
 const dName=id=>{const d=allDhikr().find(x=>x.id===id);return d?d.name:id};
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const owned=g=>g==="mixed"||BASE.includes(g)||state.owned.includes(g);
 const ownedGems=()=>[...BASE,...RARE.map(r=>r.id).filter(id=>state.owned.includes(id))];
-const matFor=i=>{if(state.gem!=="mixed")return state.gem;const u=ownedGems();return u[i%u.length]};
+const ownedStones=()=>STONE_IDS.filter(id=>state.owned.includes(id));
+const owned=g=>g==="mixed"||BASE.includes(g)||state.owned.includes(g)||(g==="mixedstones"&&ownedStones().length>=2);
+const matFor=i=>{
+  if(state.gem==="mixed"){const u=ownedGems();return u[i%u.length]}
+  if(state.gem==="mixedstones"){const u=ownedStones();return u.length?u[i%u.length]:"emerald"}
+  return state.gem;
+};
 const meaningOf=d=>LANG===1?(d.ms||d.en||""):LANG===2?(d.custom?(d.en||""):""):(d.en||"");
 
 let pt=0;
@@ -617,9 +650,9 @@ const ANCH={};   // per-gem sparkle anchor points (facet corners & edges), in 0-
   };
   const facet=(poly,seed)=>'<polygon points="'+pts(poly)+'" style="fill:'+shade(poly,seed)+'"/>';
   const table=poly=>'<polygon points="'+pts(poly)+'" style="fill:var(--c1)"/><polygon points="'+pts(poly)+'" style="fill:var(--hi)" opacity=".5"/>';
-  const wrap=(id,outline,facets,glints)=>{
+  const wrap=(id,outline,facets,glints,soft)=>{
     const sh='<polygon points="'+pts(outline.map(p=>[p[0]+2.5,p[1]+3.5]))+'" fill="#000" opacity=".38"/>';
-    return'<symbol id="g-'+id+'" viewBox="0 0 100 100">'+sh+'<g stroke="#fff" stroke-opacity=".24" stroke-width=".4" stroke-linejoin="round">'+facets+'</g>'+
+    return'<symbol id="g-'+id+'" viewBox="0 0 100 100">'+sh+'<g stroke="#fff" stroke-opacity="'+(soft?0:.24)+'" stroke-width=".4" stroke-linejoin="round">'+facets+'</g>'+
       '<polygon points="'+pts(outline)+'" fill="url(#gRad)" stroke="url(#gRim)" stroke-width="1" stroke-linejoin="round"/>'+glints+'</symbol>';
   };
   // brilliant cut: antiprism rings of triangles around an octagonal table
@@ -693,13 +726,40 @@ const ANCH={};   // per-gem sparkle anchor points (facet corners & edges), in 0-
     ANCH[id]=anc;
     return wrap(id,outline,out,gl);
   }
+
+  // polished stones: smooth organic dome, no facets, each with its own veining / inclusions
+  const blob=(cx,cy,rx,ry,k,n)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU,w=1+.045*Math.sin(2*a+k)+.035*Math.sin(3*a+k*1.7);return[cx+rx*w*Math.cos(a),cy+ry*w*Math.sin(a)]});
+  const poly=(p,fill,op)=>'<polygon points="'+pts(p)+'" style="fill:'+fill+'" opacity="'+op+'"/>';
+  const line=(d,col,op,w)=>'<path d="'+d+'" fill="none" style="stroke:'+col+'" stroke-opacity="'+op+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  function stone(id,k){
+    const outline=blob(50,52,45,40,k,56);
+    let out=poly(outline,"var(--c3)",1)+poly(blob(47,49,38,33,k,56),"var(--c2)",.95)+poly(blob(44,45,28,23,k,48),"var(--c1)",.8);
+    if(id==="carnelian"){
+      out+=line("M22 58C34 46 52 44 76 52","var(--c1)",.5,2.4)+line("M26 69C40 58 58 59 75 65","var(--c4)",.3,2)+line("M30 44C40 38 56 38 68 44","var(--c4)",.22,1.6)+poly(blob(42,42,14,9,k,32),"var(--hi)",.35);
+    }else if(id==="turquoise"){
+      const c="#3b2a1c";
+      out+=line("M22 40C32 44 36 52 46 52S60 61 72 56",c,.6,1.3)+line("M34 28C38 37 46 40 50 48",c,.55,1.1)+line("M58 33C56 43 64 48 73 46",c,.55,1.2)
+        +line("M28 63C40 67 48 71 60 68",c,.5,1.1)+line("M46 52C44 58 40 62 36 68",c,.45,.9)+line("M66 58C70 62 72 66 70 72",c,.45,.9);
+    }else if(id==="lapis"){
+      out+=line("M24 50C40 42 54 54 74 44","#e6eeff",.32,2.6)+line("M30 64C44 58 56 66 70 60","#e6eeff",.22,2);
+      [[34,40,1.9],[52,34,1.4],[62,50,2.1],[44,58,1.6],[70,40,1.3],[30,56,1.5],[56,64,1.9],[48,46,1.2],[66,64,1.2],[38,66,1.3]].forEach(f=>{out+=poly(ell(f[0],f[1],f[2],f[2]*.8,8),"#f4c95a",.95)});
+    }else if(id==="jade"){
+      out+=poly(blob(50,58,22,11,k+1,32),"var(--hi)",.28)+poly(blob(37,44,13,8,k+2,28),"var(--hi)",.32)+line("M26 62C38 52 48 63 58 55S72 50 76 57","var(--c4)",.32,1.8)+line("M32 40C44 36 52 44 64 38","var(--c4)",.22,1.4);
+    }else if(id==="moonstone"){
+      out+=poly(blob(58,60,24,17,k,40),"#8fb8ff",.34)+poly(blob(50,54,27,20,k+.5,40),"#d7e6ff",.25)+line("M28 64C40 75 62 76 75 58","#a6ccff",.6,2.6);
+    }
+    const gl='<polygon points="'+pts(ell(33,34,11,4.5,24).map(p=>rotPt(p,[33,34],-35)))+'" fill="#fff" opacity=".78"/><polygon points="'+pts(ell(64,68,6,2.6,16).map(p=>rotPt(p,[64,68],-35)))+'" fill="#fff" opacity=".28"/>';
+    ANCH[id]=[[33,34],[42,30],[28,46],[60,36],[70,52],[52,68],[46,46],[72,44],[36,62],[58,58]];
+    return wrap(id,outline,out,gl,true);
+  }
   const html=
     stepCut("emerald",OCT,[1,.8,.62,.44])+
     brilliant("sapphire",GEO.oval,16,[1,.72,.45])+
     brilliant("ruby",GEO.cushion,16,[1,.74,.47])+
     brilliant("amethyst",GEO.pear,16,[1,.72,.44])+
     brilliant("diamond",GEO.round,16,[1,.74,.5,.3])+
-    rose("morganite")+brilliant("citrine",GEO.marquise,16,[1,.72,.45])+cabochon("starsapphire",true)+cabochon("opal",false);
+    rose("morganite")+brilliant("citrine",GEO.marquise,16,[1,.72,.45])+cabochon("starsapphire",true)+cabochon("opal",false)+
+    stone("carnelian",.4)+stone("turquoise",1.3)+stone("lapis",2.2)+stone("jade",3.1)+stone("moonstone",4.0);
   document.getElementById("gdefs").insertAdjacentHTML("beforeend",html);
 })();
 
@@ -783,8 +843,8 @@ function sparkle(el,o){
   const a=pts[(Math.random()*pts.length)|0];
   const x=Math.max(10,Math.min(90,a[0]+(Math.random()-.5)*6)),y=Math.max(10,Math.min(90,a[1]+(Math.random()-.5)*6));
   const p=el._p||el.offsetWidth||40,r=Math.random();
-  const shape=o.big?"star":r<.38?"star":r<.68?"glint":"soft";
-  const size=p*(o.big?.32+Math.random()*.12:.08+Math.random()*.16);
+  const stn=STONE_IDS.includes(matFor(+el.dataset.i));const shape=stn?(o.big?"soft":r<.72?"soft":"glint"):o.big?"star":r<.38?"star":r<.68?"glint":"soft";
+  const size=p*(o.big?.32+Math.random()*.12:.08+Math.random()*.16)*(stn?.8:1);
   const peak=o.big?1:.5+Math.random()*.5;
   const dur=(shape==="soft"?900:500)+Math.random()*(shape==="soft"?1000:800);
   const rot=shape==="soft"?0:shape==="glint"?Math.random()*180:Math.random()*50-25;
@@ -913,10 +973,10 @@ function ripple(){
   });
 }
 function checkUnlocks(){
-  RARE.forEach(r=>{
+  UNLOCKS.forEach(r=>{
     if(state.lifetime>=r.at&&!state.owned.includes(r.id)){
-      state.owned.push(r.id);toast(t("newGem")+" "+t("g_"+r.id));chime(true);buzz([20,40,20,40]);ripple();
-      if(state.gem==="mixed")refreshMaterials();
+      state.owned.push(r.id);toast(t(STONE_IDS.includes(r.id)?"newStone":"newGem")+" "+t("g_"+r.id));chime(true);buzz([20,40,20,40]);ripple();
+      if(state.gem==="mixed"||state.gem==="mixedstones")refreshMaterials();
     }
   });
 }
@@ -1197,7 +1257,7 @@ function settingsSheet(){
   const chk=(id,k)=>`<label class="check"><input type="checkbox" id="${id}"> ${t(k)}</label>`;
   openSheet(`<h2>${t("setTitle")}</h2>
     <div class="field"><label>${t("s_lang")}</label><select id="setLang"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="ar">العربية</option></select></div>
-    <div class="field"><label>${t("s_gem")}</label><select id="setGem">${GEMS.map(g=>{const r=RARE.find(x=>x.id===g),ok=owned(g);return`<option value="${g}"${ok?"":" disabled"}>${t("g_"+g)}${ok?"":" 🔒 "+fmt(r.at)}</option>`}).join("")}</select></div>
+    <div class="field"><label>${t("s_gem")}</label><select id="setGem">${GEMS.map(g=>{const r=UNLOCKS.find(x=>x.id===g),ok=owned(g);return`<option value="${g}"${ok?"":" disabled"}>${t("g_"+g)}${ok?"":" 🔒"+(r?" "+fmt(r.at):"")}</option>`}).join("")}</select></div>
     <div class="field"><label>${t("s_app")}</label><select id="setApp"><option value="dark">${t("s_night")}</option><option value="light">${t("s_light")}</option></select></div>
     <div class="field"><label>${t("s_quality")}</label><select id="setQ"><option value="auto">${t("q_auto")}</option><option value="high">${t("q_high")}</option><option value="lite">${t("q_lite")}</option></select></div>
     ${chk("setHaptics","s_haptics")}${chk("setSound","s_sound")}${chk("setMotion","s_motion")}${chk("setAwake","s_awake")}${chk("setTapAny","s_tapAny")}
@@ -1286,15 +1346,25 @@ function journeySheet(){
 }
 function boxSheet(){
   const tile=g=>{
-    const ok=owned(g),r=RARE.find(x=>x.id===g),m=g==="mixed";
-    const art=m?`<div class="mix">${ownedGems().slice(0,5).map(x=>`<svg viewBox="0 0 100 100" class="m-${x}"><use href="#g-${x}"/></svg>`).join("")}</div>`
+    const ok=owned(g),r=UNLOCKS.find(x=>x.id===g),m=g==="mixed"||g==="mixedstones";
+    const art=m?`<div class="mix">${(g==="mixed"?ownedGems():ownedStones()).slice(0,5).map(x=>`<svg viewBox="0 0 100 100" class="m-${x}"><use href="#g-${x}"/></svg>`).join("")}</div>`
       :`<svg viewBox="0 0 100 100" class="m-${g}"><use href="#g-${g}"/></svg>`;
-    return`<button class="jb${g===state.gem?" on":""}${ok?"":" lock"}" data-gemset="${g}"${ok?"":" disabled"}>${art}<b>${t("g_"+g)}</b><small>${ok?(g===state.gem?t("inUse"):"&nbsp;"):t("unlocksAt")+" "+fmt(r.at)+" "+t("counts")}</small></button>`;
+    const sub=ok?(g===state.gem?t("inUse"):"&nbsp;"):(r?"🔒 "+fmt(r.at):t("needTwo"));
+    return`<button class="jb${g===state.gem?" on":""}${ok?"":" lock"}" data-gemset="${g}"${ok?"":" disabled"}><span class="jart">${art}</span><b>${t("g_"+g)}</b><small>${sub}</small></button>`;
   };
-  const nxt=RARE.find(r=>!state.owned.includes(r.id));
+  const gemIds=[...RARE.map(r=>r.id)],cnt=(ids,base)=>base+ids.filter(x=>state.owned.includes(x)).length;
+  const gemTot=BASE.length+RARE.length,gemHave=cnt(RARE.map(r=>r.id),BASE.length);
+  const stTot=STONES.length,stHave=ownedStones().length;
+  const left=UNLOCKS.filter(r=>!state.owned.includes(r.id)).sort((a,b)=>a.at-b.at),nx=left[0];
+  const prev=UNLOCKS.filter(r=>state.owned.includes(r.id)).reduce((m,r)=>Math.max(m,r.at),0);
+  const nextHTML=nx?`<div class="nextu"><svg viewBox="0 0 100 100" class="m-${nx.id}"><use href="#g-${nx.id}"/></svg><div><small>${t("nextUnlock")}</small><b>${t("g_"+nx.id)}</b><div class="mini"><i style="width:${Math.min(100,Math.max(0,(state.lifetime-prev)/(nx.at-prev)*100))}%"></i></div><small>${fmt(state.lifetime)} / ${fmt(nx.at)}</small></div></div>`
+    :`<p class="sub">${t("allUnlocked")} ✦</p>`;
   openSheet(`<h2>${t("boxTitle")}</h2><p class="sub">${t("boxSub")}</p>
-    ${nxt?`<div class="mini"><i style="width:${Math.min(100,state.lifetime/nxt.at*100)}%"></i></div><p class="sub" style="margin-top:6px">${t("g_"+nxt.id)} · ${fmt(state.lifetime)} / ${fmt(nxt.at)}</p>`:""}
-    <div class="boxgrid">${GEMS.map(tile).join("")}</div>
+    ${nextHTML}
+    <h3 class="fh">${t("gemsTitle")} <em class="cc">${gemHave} / ${gemTot}</em></h3>
+    <div class="boxgrid">${[...BASE,...RARE.map(r=>r.id),"mixed"].map(tile).join("")}</div>
+    <h3 class="fh">${t("stonesTitle")} <em class="cc">${stHave} / ${stTot}</em></h3>
+    <div class="boxgrid">${[...STONE_IDS,"mixedstones"].map(tile).join("")}</div>
     <div class="acts"><button class="btn" data-close>${t("close")}</button></div>`);
 }
 function heatmapHTML(weeks){
@@ -1379,7 +1449,7 @@ function bind(){
   $("fullBtn").onclick=()=>fullSheet(state.active);
   $("routineChip").onclick=()=>{draft=null;routinesSheet()};
   $("gemBtn").onclick=()=>{
-    const list=[...ownedGems(),"mixed"];state.gem=list[(list.indexOf(state.gem)+1)%list.length];
+    const list=[...ownedGems(),"mixed",...ownedStones(),...(ownedStones().length>=2?["mixedstones"]:[])];state.gem=list[(list.indexOf(state.gem)+1)%list.length];
     applyTheme();refreshMaterials();persist();toast(t("g_"+state.gem));
   };
   $("soundBtn").onclick=()=>{state.sound=!state.sound;updateCount();persist();if(state.sound)tone()};
