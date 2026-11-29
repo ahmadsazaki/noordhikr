@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081d19">
 <meta name="description" content="A beautiful, peaceful gemstone-inspired digital dhikr counter.">
 <meta name="mobile-web-app-capable" content="yes">
@@ -101,11 +101,15 @@ body.light .bar{background:rgba(0,0,0,.1)}
 .jewel:active .gem{transform:scale(.9)}
 .jewel.next .gem{animation:sway 3.8s ease-in-out infinite}
 .jewel.next .gglow{animation:nextGlow 2.8s ease-in-out infinite}
-.jewel.next .glint{animation:twinkle 2.2s ease-in-out infinite}
+
 .trail{left:50%;top:62%;width:15%;height:140%;margin-left:-7.5%;border-radius:99px;
   background:linear-gradient(to bottom,var(--glow),transparent);transform-origin:top;opacity:0}
 .spk{width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff 0,var(--glow) 45%,transparent 72%);opacity:0}
 .lit{z-index:2}
+.sp{position:absolute;pointer-events:none;display:block;opacity:0}
+.sp-star{background:#fff;clip-path:polygon(50% 0,55% 45%,100% 50%,55% 55%,50% 100%,45% 55%,0 50%,45% 45%)}
+.sp-glint{background:#fff;clip-path:polygon(50% 0,63% 50%,50% 100%,37% 50%)}
+.sp-soft{border-radius:50%;background:radial-gradient(circle,#fff 0,var(--hi) 30%,transparent 70%)}
 
 symbol{overflow:visible}
 /* gem materials: c1 lightest facet … c5 deepest, hi = specular tint, glow = aura */
@@ -137,13 +141,13 @@ symbol{overflow:visible}
 @media (min-width:700px){.bd{align-items:center}.sheet{border-radius:24px;padding-bottom:20px}}
 .sheet h2{font:400 24px var(--serif);margin:0 0 6px}
 .sheet p.sub{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px}
-.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 6px;border-bottom:1px solid var(--line);font-size:14px}
+.mi{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:13px 6px;border-bottom:1px solid var(--line);font-size:14px}
 .mi span{width:26px;text-align:center;color:var(--gold);font-size:18px}
 .tabs{display:flex;gap:7px;overflow:auto;padding-bottom:8px;scrollbar-width:none}
 .tab{white-space:nowrap;border:1px solid var(--line);border-radius:99px;color:var(--muted);padding:8px 13px;font-size:11px}
 .tab.on{background:rgba(217,187,117,.14);border-color:rgba(217,187,117,.5);color:var(--gold2)}
 .lib{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
-.card{padding:13px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);text-align:left;min-width:0}
+.card{padding:13px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.04);text-align:start;min-width:0}
 .card:hover{border-color:rgba(217,187,117,.55)}
 .card.sel{border-color:var(--gold)}
 .card .arabic{font-size:22px;text-align:center;line-height:1.7}
@@ -189,6 +193,73 @@ body.light .completion{background:rgba(35,48,39,.6)}
 body.calm .jewel{transition:none}
 body.calm .jewel.next .gem,body.calm .jewel.next .gglow,body.calm .jewel.next .glint,body.calm .overlay .mark,body.calm .cbox .mark{animation:none}
 @media (prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
+
+/* ---------- additions: rare gems, routines, progress, accessibility, quality modes ---------- */
+.m-morganite{--hi:#fff2f8;--c1:#ffd3e6;--c2:#ff9ec7;--c3:#e0679f;--c4:#a63a72;--c5:#6a1d47;--glow:#ff8fc0}
+.m-citrine{--hi:#fffbe0;--c1:#fff0a0;--c2:#ffc93a;--c3:#e8a010;--c4:#a86d08;--c5:#6a4204;--glow:#ffc83c}
+.m-starsapphire{--hi:#e6edff;--c1:#8fb0ff;--c2:#3b5fd0;--c3:#243fa0;--c4:#172a73;--c5:#0c1848;--glow:#4d6fff}
+.m-opal{--hi:#ffffff;--c1:#ffffff;--c2:#e5f2ff;--c3:#c9d8f0;--c4:#a7b4d6;--c5:#7f8db8;--glow:#bfe0ff}
+body[data-gem=morganite]{--accent:#ff8fc0}body[data-gem=citrine]{--accent:#ffc83c}
+body[data-gem=starsapphire]{--accent:#4d6fff}body[data-gem=opal]{--accent:#bfe0ff}
+.stage{direction:ltr}
+.mi,.card{text-align:start}
+.row .end{text-align:end}
+.card .ref{color:var(--gold);opacity:.85;font-size:10px}
+.halo{left:-30%;top:-30%;width:160%;height:160%;border-radius:50%;border:2px solid var(--glow);opacity:0}
+#dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:45;transition:opacity 2.8s ease}
+#dim.on{opacity:.55}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ib.nudge{position:relative}
+.ib.nudge:after{content:"";position:absolute;top:5px;inset-inline-end:5px;width:8px;height:8px;border-radius:50%;background:var(--gold2);box-shadow:0 0 6px var(--gold)}
+.chip[hidden]{display:none}
+.stack{display:grid;gap:8px;margin-top:10px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}
+.tile{padding:12px 6px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.tile b{display:block;font-size:22px;font-weight:500;color:var(--gold2)}
+.tile small{font-size:10px;color:var(--muted)}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;direction:ltr}
+.heat i,.legend i{display:block;border-radius:4px}
+.heat i{aspect-ratio:1}
+.h0{background:rgba(127,127,127,.16)}
+.h1{background:color-mix(in srgb,var(--accent) 24%,transparent)}
+.h2{background:color-mix(in srgb,var(--accent) 42%,transparent)}
+.h3{background:color-mix(in srgb,var(--accent) 66%,transparent)}
+.h4{background:var(--accent)}
+.heat i.today{outline:1.5px solid var(--gold2);outline-offset:1px}
+.legend{display:flex;align-items:center;gap:4px;justify-content:flex-end;margin:8px 0;direction:ltr}
+.legend i{width:11px;height:11px;border-radius:3px}.legend small{font-size:10px;color:var(--muted);margin:0 3px}
+.rcard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.035)}
+.rcard .rt{min-width:0}.rcard small{display:block;color:var(--muted);font-size:11px;margin-top:3px;line-height:1.45}
+.racts{display:flex;gap:6px;flex:none}
+.rbrow{display:grid;grid-template-columns:1fr 84px 36px;gap:6px;margin:8px 0}
+.rbrow select,.rbrow input{background:var(--field);border:1px solid var(--line);border-radius:11px;padding:10px;color:var(--text);min-width:0;width:100%}
+.boxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.jb{padding:10px 4px;border:1px solid var(--line);border-radius:16px;text-align:center;background:rgba(255,255,255,.035);display:grid;gap:4px;justify-items:center;align-content:start}
+.jb svg{width:62px;height:62px}.jb b{font-size:12px;font-weight:600}.jb small{font-size:10px;color:var(--muted);min-height:12px}
+.jb.on{border-color:var(--gold)}.jb.lock{cursor:default}.jb.lock svg{filter:grayscale(1) brightness(.38)}
+.jb .mix{display:flex;flex-wrap:wrap;width:62px;height:62px;align-content:center;justify-content:center}.jb .mix svg{width:26px;height:26px}
+.mini{height:5px;border-radius:9px;background:rgba(127,127,127,.22);overflow:hidden}
+.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold2))}
+body.big .tap{--t:clamp(98px,16dvh,140px)}
+body.big .cbtn{width:clamp(56px,16vw,70px);height:62px;font-size:20px}
+body.big .ib,body.big .chip{height:44px}body.big .ib{width:44px}
+body.hc{--muted:#e2ece5;--line:rgba(255,255,255,.55)}
+body.hc.light{--muted:#2a3d33;--line:rgba(0,0,0,.6)}
+body.hc .gem{filter:contrast(1.2) saturate(1.25) drop-shadow(0 0 1px #fff)}
+body.hc.light .gem{filter:contrast(1.2) saturate(1.25) drop-shadow(0 0 1px #000)}
+body.lite .gglow,body.lite .trail,body.lite .spk,body.lite .halo{display:none}
+body.lite .jewel.next .gem{animation:none}
+body.lite .jewel{transition-duration:.35s,.3s,.3s}
+
+.tile em{font-style:normal;font-size:11px;color:var(--muted);font-weight:400}
+.jb b{overflow-wrap:anywhere;line-height:1.25}
+.jb .mix svg{width:20px;height:20px}
+.jb .mix{width:62px;height:50px}
+.today{min-width:0;flex:0 1 auto}
+@media (max-width:440px),(min-aspect-ratio:6/5){
+  .today [data-i18n=today]{display:none}
+  .today:before{content:"◎ ";color:var(--gold)}
+}
 </style>
 </head>
 <body data-gem="emerald">
@@ -206,15 +277,16 @@ body.calm .jewel.next .gem,body.calm .jewel.next .gglow,body.calm .jewel.next .g
 
 <div class="shell" id="shell">
   <header class="top">
-    <button class="ib" id="menuBtn" aria-label="Menu">☰</button>
-    <div class="today" id="todayMini">Today <b id="todayTotal">0</b> / <span id="dailyGoalLabel">100</span></div>
+    <button class="ib" id="menuBtn" data-i18n-aria="m_settings">☰</button>
+    <div class="today" id="todayMini"><span data-i18n="today">Today</span> <b id="todayTotal">0</b> / <span id="dailyGoalLabel">100</span><span id="streakMini"></span></div>
     <div class="grow"></div>
-    <button class="chip" id="targetBtn" aria-label="Change target">Target <b id="targetChip">33</b></button>
-    <button class="ib" id="gemBtn" aria-label="Change gemstone">◈</button>
-    <button class="ib" id="soundBtn" aria-label="Toggle sound">♪</button>
+    <button class="chip" id="routineChip" hidden></button>
+    <button class="chip" id="targetBtn"><span data-i18n="target">Target</span> <b id="targetChip">33</b></button>
+    <button class="ib" id="gemBtn" data-i18n-aria="s_gem">◈</button>
+    <button class="ib" id="soundBtn" data-i18n-aria="s_sound">♪</button>
   </header>
 
-  <button class="dhikr" id="dhikrBtn" aria-label="Choose dhikr">
+  <button class="dhikr" id="dhikrBtn" data-i18n-aria="libTitle">
     <div class="arabic" id="activeArabic" lang="ar"></div>
     <div class="dname" id="activeName"></div>
     <div class="dmean" id="activeMeaning"></div>
@@ -226,28 +298,30 @@ body.calm .jewel.next .gem,body.calm .jewel.next .gglow,body.calm .jewel.next .g
   </section>
 
   <main class="stage" id="stage">
-    <div class="scroll" id="scroll"><div class="inner" id="inner" role="group" aria-label="Gemstone progress"></div></div>
+    <div class="scroll" id="scroll"><div class="inner" id="inner" aria-hidden="true"></div></div>
     <div class="fx" id="fx"></div>
-    <div class="overlay" id="pauseMsg"><div>Ⅱ PAUSED<br><small style="letter-spacing:.04em">Press resume to continue</small></div></div>
-    <div class="overlay done" id="doneMsg"><div><div class="mark">✧</div><h3>Alhamdulillah</h3><button class="btn primary" id="roundBtn">Begin another round</button></div></div>
+    <div class="overlay" id="pauseMsg"><div><span data-i18n="paused">PAUSED</span><br><small style="letter-spacing:.04em" data-i18n="pausedHint">Press resume to continue</small></div></div>
+    <div class="overlay done" id="doneMsg"><div><div class="mark">✧</div><h3 data-i18n="done">Alhamdulillah</h3><button class="btn primary" id="roundBtn" data-i18n="another">Begin another round</button></div></div>
   </main>
 
   <footer class="controls">
-    <button class="cbtn" id="undoBtn" aria-label="Undo">↶<small>Undo</small></button>
-    <button class="cbtn" id="pauseBtn" aria-label="Pause">Ⅱ<small>Pause</small></button>
-    <button class="tap" id="tapBtn" aria-label="Count one dhikr">TAP</button>
-    <button class="cbtn" id="resetBtn" aria-label="Reset">↻<small>Reset</small></button>
-    <button class="cbtn" id="finishBtn" aria-label="Finish session">✓<small>Finish</small></button>
+    <button class="cbtn" id="undoBtn" data-i18n-aria="undo">↶<small data-i18n="undo">Undo</small></button>
+    <button class="cbtn" id="pauseBtn" data-i18n-aria="pause">Ⅱ<small>Pause</small></button>
+    <button class="tap" id="tapBtn"><span data-i18n="tap">TAP</span></button>
+    <button class="cbtn" id="resetBtn" data-i18n-aria="reset">↻<small data-i18n="reset">Reset</small></button>
+    <button class="cbtn" id="finishBtn" data-i18n-aria="finish">✓<small data-i18n="finish">Finish</small></button>
   </footer>
 </div>
 
 <div class="bd" id="bd"><div class="sheet" id="sheet"><div id="sheetBody"></div></div></div>
 <div class="toast" id="toast"></div>
+<div id="dim"></div>
+<div class="sr" id="sr" aria-live="polite"></div>
 <div class="completion" id="completion"><div class="cbox">
-  <div class="mark">✧</div><div class="eyebrow">A moment completed</div><h2>Alhamdulillah</h2>
-  <p>You have completed your dhikr target. May your remembrance bring peace and goodness.</p>
-  <div class="stats"><div class="stat"><b id="completeCount">33</b><small>Repetitions</small></div><div class="stat"><b id="completeTime">—</b><small>Duration</small></div><div class="stat"><b id="completeTotal">0</b><small>Today</small></div></div>
-  <div class="acts" style="justify-content:center"><button class="btn" id="closeDone" style="color:#f5f1e6">Close</button><button class="btn primary" id="anotherBtn">Another round</button></div>
+  <div class="mark">✧</div><div class="eyebrow" data-i18n="momentDone">A moment completed</div><h2 id="cHeading">Alhamdulillah</h2>
+  <p id="cMsg">You have completed your dhikr target. May your remembrance bring peace and goodness.</p>
+  <div class="stats"><div class="stat"><b id="completeCount">33</b><small data-i18n="repetitions">Repetitions</small></div><div class="stat"><b id="completeTime">—</b><small data-i18n="duration">Duration</small></div><div class="stat"><b id="completeTotal">0</b><small data-i18n="today">Today</small></div></div>
+  <div class="acts" style="justify-content:center"><button class="btn" id="closeDone" style="color:#f5f1e6" data-i18n="close">Close</button><button class="btn primary" id="anotherBtn" data-i18n="anotherShort">Another round</button></div>
 </div></div>
 
 <script>
@@ -255,54 +329,175 @@ body.calm .jewel.next .gem,body.calm .jewel.next .gglow,body.calm .jewel.next .g
 "use strict";
 const $=id=>document.getElementById(id);
 const STORE="noor_dhikr_single_html_v1";
-const MINP=34;                       // smallest comfortable touch cell before the grid scrolls instead of shrinking
-const MATS=["emerald","sapphire","ruby","amethyst","diamond"];
-const GEMS=[...MATS,"mixed"];
-const GEM_LABEL={emerald:"Emerald",sapphire:"Sapphire",ruby:"Ruby",amethyst:"Amethyst",diamond:"Diamond",mixed:"Mixed collection"};
+const BASE=["emerald","sapphire","ruby","amethyst","diamond"];
+const RARE=[{id:"morganite",at:500},{id:"citrine",at:1000},{id:"starsapphire",at:5000},{id:"opal",at:10000}];
+const GEMS=[...BASE,...RARE.map(r=>r.id),"mixed"];
+const LANGS=["en","ms","ar"];
+const LOCALES={en:"en-US",ms:"ms-MY",ar:"ar-EG"};
 
 const standard=[
-{id:"sub",name:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",tr:"SubhanAllah",en:"Glory be to Allah",cat:"Tasbih",target:33,ref:"Sahih Muslim 597"},
-{id:"hamd",name:"Alhamdulillah",ar:"الْحَمْدُ لِلَّهِ",tr:"Alhamdulillah",en:"All praise belongs to Allah",cat:"Tasbih",target:33,ref:"Sahih Muslim 597"},
-{id:"akbar",name:"Allahu Akbar",ar:"اللَّهُ أَكْبَرُ",tr:"Allahu Akbar",en:"Allah is the Greatest",cat:"Tasbih",target:34,ref:"Sahih Muslim 597"},
-{id:"tahlil",name:"La ilaha illallah",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",tr:"La ilaha illallah",en:"There is no deity worthy of worship except Allah",cat:"Tahlil",target:100,ref:"Sahih al-Bukhari 6403"},
-{id:"ist",name:"Astaghfirullah",ar:"أَسْتَغْفِرُ اللَّهَ",tr:"Astaghfirullah",en:"I seek forgiveness from Allah",cat:"Istighfar",target:100,ref:"General dhikr"},
-{id:"salawat",name:"Salawat upon the Prophet ﷺ",ar:"اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",tr:"Allahumma salli 'ala Muhammad",en:"O Allah, send blessings upon Muhammad",cat:"Selawat",target:100,ref:"Qur'an 33:56"},
-{id:"hawq",name:"La hawla wa la quwwata illa billah",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",tr:"La hawla wa la quwwata illa billah",en:"There is no power nor strength except through Allah",cat:"Tasbih",target:33,ref:"Sahih al-Bukhari 6384"},
-{id:"hasb",name:"Hasbunallahu wa ni'mal wakeel",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal wakeel",en:"Allah is sufficient for us, and He is the best disposer of affairs",cat:"Dua",target:33,ref:"Qur'an 3:173"},
-{id:"sayyid",name:"Sayyidul Istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ",tr:"Allahumma anta Rabbi la ilaha illa Anta…",en:"The master supplication for seeking forgiveness (full text available in references)",cat:"Istighfar",target:1,ref:"Sahih al-Bukhari 6306"},
-{id:"kursi",name:"Ayatul Kursi",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",tr:"Allahu la ilaha illa Huwal-Hayyul-Qayyum…",en:"Verse of the Throne (Qur'an 2:255)",cat:"Dua",target:1,ref:"Qur'an 2:255"}
+{id:"sub",name:"SubhanAllah",ar:"سُبْحَانَ اللَّهِ",tr:"SubhanAllah",en:"Glory be to Allah",ms:"Maha Suci Allah",cat:"Tasbih",target:33,ref:"Sahih Muslim 597"},
+{id:"hamd",name:"Alhamdulillah",ar:"الْحَمْدُ لِلَّهِ",tr:"Alhamdulillah",en:"All praise belongs to Allah",ms:"Segala puji bagi Allah",cat:"Tasbih",target:33,ref:"Sahih Muslim 597"},
+{id:"akbar",name:"Allahu Akbar",ar:"اللَّهُ أَكْبَرُ",tr:"Allahu Akbar",en:"Allah is the Greatest",ms:"Allah Maha Besar",cat:"Tasbih",target:34,ref:"Sahih Muslim 597"},
+{id:"tahlil",name:"La ilaha illallah",ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",tr:"La ilaha illallah",en:"There is no deity worthy of worship except Allah",ms:"Tiada tuhan yang berhak disembah melainkan Allah",cat:"Tahlil",target:100,ref:"Sahih al-Bukhari 6403"},
+{id:"ist",name:"Astaghfirullah",ar:"أَسْتَغْفِرُ اللَّهَ",tr:"Astaghfirullah",en:"I seek forgiveness from Allah",ms:"Aku memohon ampun kepada Allah",cat:"Istighfar",target:100,ref:"General dhikr"},
+{id:"salawat",name:"Salawat upon the Prophet ﷺ",ar:"اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ",tr:"Allahumma salli 'ala Muhammad",en:"O Allah, send blessings upon Muhammad",ms:"Ya Allah, limpahkanlah selawat ke atas Muhammad",cat:"Selawat",target:100,ref:"Qur'an 33:56"},
+{id:"hawq",name:"La hawla wa la quwwata illa billah",ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",tr:"La hawla wa la quwwata illa billah",en:"There is no power nor strength except through Allah",ms:"Tiada daya dan kekuatan melainkan dengan Allah",cat:"Tasbih",target:33,ref:"Sahih al-Bukhari 6384"},
+{id:"hasb",name:"Hasbunallahu wa ni'mal wakeel",ar:"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",tr:"Hasbunallahu wa ni'mal wakeel",en:"Allah is sufficient for us, and He is the best disposer of affairs",ms:"Cukuplah Allah bagi kami, dan Dialah sebaik-baik pelindung",cat:"Dua",target:33,ref:"Qur'an 3:173"},
+{id:"sayyid",name:"Sayyidul Istighfar",ar:"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَٰهَ إِلَّا أَنْتَ",tr:"Allahumma anta Rabbi la ilaha illa Anta…",en:"The master supplication for seeking forgiveness (full text available in references)",ms:"Penghulu istighfar (teks penuh terdapat dalam rujukan)",cat:"Istighfar",target:1,ref:"Sahih al-Bukhari 6306"},
+{id:"kursi",name:"Ayatul Kursi",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",tr:"Allahu la ilaha illa Huwal-Hayyul-Qayyum…",en:"Verse of the Throne (Qur'an 2:255)",ms:"Ayat Kursi (Al-Baqarah 2:255)",cat:"Dua",target:1,ref:"Qur'an 2:255"}
+];
+const ROUT=[
+  {id:"after",steps:[["sub",33],["hamd",33],["akbar",34]]},
+  {id:"hundreds",steps:[["tahlil",100],["ist",100],["salawat",100]]}
 ];
 
+/* ---------------- translations: [English, Bahasa Melayu, العربية] ---------------- */
+const D={
+tagline:["Dhikr · reflection · consistency","Zikir · refleksi · istiqamah","ذكر · تأمل · مداومة"],
+today:["Today","Hari ini","اليوم"],target:["Target","Sasaran","الهدف"],
+undo:["Undo","Buat asal","تراجع"],pause:["Pause","Jeda","إيقاف"],resume:["Resume","Sambung","استئناف"],reset:["Reset","Set semula","إعادة"],finish:["Finish","Selesai","إنهاء"],
+tap:["TAP","TEKAN","اضغط"],tapAria:["Count one dhikr","Kira satu zikir","عدّ ذكرًا واحدًا"],
+paused:["PAUSED","DIJEDA","متوقف مؤقتًا"],pausedHint:["Press resume to continue","Tekan sambung untuk meneruskan","اضغط استئناف للمتابعة"],
+done:["Alhamdulillah","Alhamdulillah","الحمد لله"],another:["Begin another round","Mulakan pusingan baharu","ابدأ جولة جديدة"],anotherShort:["Another round","Pusingan baharu","جولة جديدة"],
+close:["Close","Tutup","إغلاق"],cancel:["Cancel","Batal","إلغاء"],save:["Save","Simpan","حفظ"],delete:["Delete","Padam","حذف"],
+momentDone:["A moment of remembrance completed","Satu detik zikir telah selesai","اكتملت لحظة ذكر"],
+doneMsg:["You have completed your dhikr target. May your remembrance bring peace and goodness.","Anda telah melengkapkan sasaran zikir. Semoga zikir ini membawa ketenangan dan kebaikan.","لقد أتممت هدف الذكر. جعل الله ذكرك سكينةً وخيرًا."],
+routDoneMsg:["You have completed the whole routine. May it be accepted.","Anda telah melengkapkan seluruh rutin. Semoga diterima.","لقد أتممت الورد كاملًا. تقبّل الله منك."],
+repetitions:["Repetitions","Bilangan","التكرار"],duration:["Duration","Tempoh","المدة"],
+of:["of","daripada","من"],
+m_library:["Dhikr library","Pustaka zikir","مكتبة الأذكار"],m_routines:["Guided routines","Rutin berpandu","الأوراد المتتابعة"],
+m_progress:["Progress & rhythm","Kemajuan & irama","التقدم والمواظبة"],m_goal:["Daily goal","Sasaran harian","الهدف اليومي"],
+m_journey:["Daily journey","Perjalanan harian","الرحلة اليومية"],m_journal:["Reflection journal","Jurnal refleksi","مذكرة التأمل"],
+m_box:["Jewel box","Kotak permata","صندوق الجواهر"],m_history:["Session history","Sejarah sesi","سجل الجلسات"],
+m_backup:["Backup & sync","Sandaran & segerak","النسخ الاحتياطي والمزامنة"],m_settings:["Settings","Tetapan","الإعدادات"],
+m_fullscreen:["Full screen","Skrin penuh","ملء الشاشة"],m_install:["Install app","Pasang aplikasi","تثبيت التطبيق"],
+libTitle:["Dhikr library","Pustaka zikir","مكتبة الأذكار"],
+c_All:["All","Semua","الكل"],c_Tasbih:["Tasbih","Tasbih","التسبيح"],c_Istighfar:["Istighfar","Istighfar","الاستغفار"],c_Tahlil:["Tahlil","Tahlil","التهليل"],
+c_Selawat:["Selawat","Selawat","الصلاة على النبي"],c_Dua:["Dua & recitation","Doa & bacaan","أدعية وتلاوة"],c_Custom:["My dhikr","Zikir saya","أذكاري"],
+noCustom:["No custom dhikr yet.","Belum ada zikir sendiri.","لا أذكار مخصصة بعد."],addCustom:["＋ Custom dhikr","＋ Zikir sendiri","＋ ذكر مخصص"],
+targetTitle:["Counting target","Sasaran bilangan","هدف العدّ"],targetSub:["Choose how many repetitions to count in this round.","Pilih bilangan ulangan untuk pusingan ini.","اختر عدد التكرارات لهذه الجولة."],
+customTarget:["Custom target (1–10,000)","Sasaran tersuai (1–10,000)","هدف مخصص (1–10000)"],setTarget:["Set target","Tetapkan","تعيين"],
+chooseNum:["Choose a whole number from 1 to 10,000.","Pilih nombor bulat dari 1 hingga 10,000.","اختر عددًا صحيحًا من 1 إلى 10000."],
+setTitle:["Personalise your space","Peribadikan ruang anda","خصّص مساحتك"],
+s_gem:["Gemstone","Permata","الجوهرة"],s_app:["Appearance","Paparan","المظهر"],s_night:["Night","Malam","ليلي"],s_light:["Light","Cerah","نهاري"],
+s_lang:["Language","Bahasa","اللغة"],s_quality:["Performance","Prestasi","الأداء"],
+q_auto:["Auto (adapts to your phone)","Auto (menyesuaikan telefon)","تلقائي (يتكيف مع جهازك)"],q_high:["Full effects","Kesan penuh","المؤثرات الكاملة"],q_lite:["Lite (smoother on older phones)","Ringan (lebih lancar pada telefon lama)","خفيف (أسلس على الأجهزة القديمة)"],
+s_haptics:["Haptic feedback","Maklum balas getaran","الاهتزاز"],s_sound:["Soft counting sound","Bunyi pengiraan lembut","صوت عدّ هادئ"],
+s_motion:["Rich animations","Animasi penuh","حركات غنية"],s_awake:["Keep screen awake while counting","Kekalkan skrin menyala semasa mengira","إبقاء الشاشة مضاءة أثناء العدّ"],
+s_tapAny:["Tap anywhere on the screen to count","Ketik di mana-mana pada skrin untuk mengira","اضغط في أي مكان على الشاشة للعدّ"],
+s_hf:["Headset & clicker counting","Kiraan dengan fon kepala & pengklik","العدّ بسماعة الرأس والأزرار"],
+s_hfHint:["Uses a silent audio session so headset buttons count. Phone volume keys can't be read by web pages.","Menggunakan sesi audio senyap supaya butang fon kepala boleh mengira. Kekunci kelantangan telefon tidak boleh dibaca oleh laman web.","يستخدم جلسة صوت صامتة لتعدّ أزرار السماعة. لا يمكن لصفحات الويب قراءة أزرار الصوت في الهاتف."],
+s_dim:["Dim the screen when idle (night mode)","Malapkan skrin apabila tidak aktif (mod malam)","تعتيم الشاشة عند الخمول (وضع الليل)"],
+s_big:["Larger touch targets","Sasaran sentuh lebih besar","أهداف لمس أكبر"],s_hc:["High contrast","Kontras tinggi","تباين عالٍ"],
+saved:["Preferences saved","Tetapan disimpan","تم حفظ الإعدادات"],
+noUndo:["Nothing to undo.","Tiada untuk dibuat asal.","لا شيء للتراجع عنه."],counterReset:["Counter reset","Pembilang ditetapkan semula","تمت إعادة العدّاد"],
+confirmReset:["Reset this session's count?","Tetapkan semula kiraan sesi ini?","إعادة عدّ هذه الجلسة؟"],
+confirmNew:["Start a new dhikr? Your current count will be saved as an unfinished session.","Mulakan zikir baharu? Kiraan semasa akan disimpan sebagai sesi tidak selesai.","بدء ذكر جديد؟ سيُحفظ العدّ الحالي كجلسة غير مكتملة."],
+confirmFinish:["Save and finish this session?","Simpan dan tamatkan sesi ini?","حفظ هذه الجلسة وإنهاؤها؟"],
+sessionSaved:["Session saved","Sesi disimpan","تم حفظ الجلسة"],noCounts:["No counts in this session yet.","Belum ada kiraan dalam sesi ini.","لا عدّ في هذه الجلسة بعد."],
+newRound:["A new round begins","Pusingan baharu bermula","بدأت جولة جديدة"],restored:["Your previous session has been restored.","Sesi terdahulu anda telah dipulihkan.","تمت استعادة جلستك السابقة."],
+selected:["selected","dipilih","تم اختياره"],half:["Halfway there ✧","Separuh jalan ✧","في منتصف الطريق ✧"],
+fsNA:["Full screen isn't available here — use Add to Home Screen.","Skrin penuh tidak tersedia di sini — gunakan Tambah ke Skrin Utama.","ملء الشاشة غير متاح هنا — استخدم «إضافة إلى الشاشة الرئيسية»."],
+liteOn:["Switched to Lite effects for smoother counting.","Beralih ke kesan Ringan untuk kiraan yang lebih lancar.","تم التحويل إلى المؤثرات الخفيفة لعدّ أسلس."],
+histTitle:["Session history","Sejarah sesi","سجل الجلسات"],histSub:["Stored privately on this device","Disimpan secara persendirian pada peranti ini","محفوظ بخصوصية على هذا الجهاز"],
+lifetime:["Lifetime","Sepanjang masa","الإجمالي"],sessionsDone:["Sessions completed","Sesi selesai","الجلسات المكتملة"],
+noSessions:["No saved sessions yet. Finished sessions will appear here.","Belum ada sesi disimpan. Sesi yang selesai akan muncul di sini.","لا جلسات محفوظة بعد. ستظهر الجلسات المنتهية هنا."],
+completed:["Completed","Selesai","مكتملة"],unfinished:["Unfinished","Belum selesai","غير مكتملة"],
+bkTitle:["Backup & sync","Sandaran & segerak","النسخ الاحتياطي والمزامنة"],
+bkSub:["Everything lives on this device. Keep a copy so clearing the browser can't erase your journey.","Semua data disimpan pada peranti ini. Simpan salinan supaya pelayar yang dikosongkan tidak memadam perjalanan anda.","كل شيء محفوظ على هذا الجهاز. احتفظ بنسخة حتى لا يمحو تنظيف المتصفح رحلتك."],
+bkLast:["Last backup","Sandaran terakhir","آخر نسخة"],bkNever:["never","tiada","لم تتم"],
+bkExport:["Export backup file","Eksport fail sandaran","تصدير ملف النسخة"],bkShare:["Share backup…","Kongsi sandaran…","مشاركة النسخة…"],
+bkImport:["Import backup file","Import fail sandaran","استيراد ملف نسخة"],bkCopy:["Copy sync code","Salin kod segerak","نسخ رمز المزامنة"],bkPaste:["Paste a sync code","Tampal kod segerak","لصق رمز المزامنة"],
+bkCodeHint:["Moving to another device? Copy the code here, paste it there. This replaces that device's data and isn't live sync.","Berpindah ke peranti lain? Salin kod di sini, tampal di sana. Ini menggantikan data peranti itu dan bukan segerak langsung.","تنتقل إلى جهاز آخر؟ انسخ الرمز هنا والصقه هناك. هذا يستبدل بيانات الجهاز الآخر وليس مزامنة مباشرة."],
+bkOk:["Backup restored","Sandaran dipulihkan","تمت استعادة النسخة"],bkBad:["That isn't a NOOR backup.","Itu bukan sandaran NOOR.","هذا ليس نسخة NOOR."],
+bkConfirm:["Replace everything on this device with the backup?","Gantikan semua data pada peranti ini dengan sandaran?","استبدال كل ما في هذا الجهاز بالنسخة؟"],
+bkCopied:["Sync code copied","Kod segerak disalin","تم نسخ رمز المزامنة"],bkSaved:["Backup saved","Sandaran disimpan","تم حفظ النسخة"],
+bkRestore:["Restore","Pulihkan","استعادة"],bkDue:["It's been a while since your last backup — see Backup & sync.","Sudah lama sejak sandaran terakhir — lihat Sandaran & segerak.","مضى وقت على آخر نسخة احتياطية — افتح النسخ الاحتياطي والمزامنة."],
+bkCodeShown:["Copy this code manually:","Salin kod ini secara manual:","انسخ هذا الرمز يدويًا:"],
+cTitle:["Create your dhikr","Cipta zikir anda","أنشئ ذكرك"],f_name:["Name","Nama","الاسم"],f_ar:["Arabic (optional)","Arab (pilihan)","العربية (اختياري)"],
+f_tr:["Transliteration (optional)","Transliterasi (pilihan)","النطق اللاتيني (اختياري)"],f_mean:["Meaning / translation","Maksud / terjemahan","المعنى / الترجمة"],
+f_src:["Source (optional)","Sumber (pilihan)","المصدر (اختياري)"],f_cat:["Category","Kategori","الفئة"],f_target:["Suggested target","Sasaran dicadangkan","الهدف المقترح"],
+addDhikr:["Add dhikr","Tambah zikir","إضافة الذكر"],enterName:["Please enter a name.","Sila masukkan nama.","الرجاء إدخال اسم."],
+jTitle:["Reflection journal","Jurnal refleksi","مذكرة التأمل"],jSub:["A private space for your intentions and reflections. Notes stay on this device.","Ruang peribadi untuk niat dan refleksi anda. Nota kekal pada peranti ini.","مساحة خاصة لنياتك وتأملاتك. تبقى الملاحظات على هذا الجهاز."],
+jYour:["Your reflection","Refleksi anda","تأملك"],jPh:["What would you like to reflect on today?","Apakah yang ingin anda renungkan hari ini?","ما الذي تودّ التأمل فيه اليوم؟"],
+jSave:["Save reflection","Simpan refleksi","حفظ التأمل"],jFirst:["Write a reflection first.","Tulis refleksi dahulu.","اكتب تأملًا أولًا."],jSaved:["Reflection saved privately","Refleksi disimpan secara persendirian","تم حفظ التأمل بخصوصية"],
+gTitle:["Daily dhikr goal","Sasaran zikir harian","هدف الذكر اليومي"],gSub:["Choose a gentle personal target. You can change it anytime.","Pilih sasaran peribadi yang lembut. Anda boleh mengubahnya bila-bila masa.","اختر هدفًا شخصيًا لطيفًا. يمكنك تغييره في أي وقت."],
+gReps:["Repetitions per day","Ulangan sehari","التكرارات يوميًا"],gSave:["Save goal","Simpan sasaran","حفظ الهدف"],
+jyTitle:["A gentle daily journey","Perjalanan harian yang lembut","رحلة يومية هادئة"],
+jySub:["A suggested routine to help organise remembrance. This is a flexible personal aid, not a prescribed schedule.","Rutin cadangan untuk menyusun zikir. Ini bantuan peribadi yang fleksibel, bukan jadual yang ditetapkan.","روتين مقترح لتنظيم الذكر. هو عون شخصي مرن وليس جدولًا مفروضًا."],
+jy1:["Morning remembrance","Zikir pagi","أذكار الصباح"],jy1d:["Choose a morning adhkar collection that you know and trust.","Pilih himpunan zikir pagi yang anda kenali dan percayai.","اختر مجموعة أذكار الصباح التي تعرفها وتثق بها."],
+jy2:["After-prayer remembrance","Zikir selepas solat","أذكار بعد الصلاة"],jy2d:["Start the After prayer routine from Guided routines.","Mulakan rutin Selepas solat dalam Rutin berpandu.","ابدأ ورد «بعد الصلاة» من الأوراد المتتابعة."],
+jy3:["Evening remembrance","Zikir petang","أذكار المساء"],jy3d:["Make space for a calm evening routine at your own pace.","Luangkan masa untuk rutin petang yang tenang mengikut kadar anda.","خصّص وقتًا لروتين مسائي هادئ بالوتيرة التي تناسبك."],
+understood:["Understood","Faham","فهمت"],
+boxTitle:["Jewel box","Kotak permata","صندوق الجواهر"],boxSub:["Keepsakes of your consistency. Reach milestones to unlock rarer gems, then tap one to use it.","Kenangan istiqamah anda. Capai pencapaian untuk membuka permata yang lebih jarang, kemudian ketik untuk menggunakannya.","تذكارات مواظبتك. بلوغ المراحل يفتح جواهر أندر، ثم المس جوهرة لاستخدامها."],
+unlocksAt:["unlocks at","dibuka pada","تُفتح عند"],counts:["counts","kiraan","عدّة"],inUse:["In use","Sedang digunakan","قيد الاستخدام"],newGem:["New gem unlocked:","Permata baharu dibuka:","جوهرة جديدة مفتوحة:"],
+g_emerald:["Emerald","Zamrud","زمرد"],g_sapphire:["Sapphire","Nilam","ياقوت أزرق"],g_ruby:["Ruby","Delima","ياقوت أحمر"],g_amethyst:["Amethyst","Kecubung","جمشت"],g_diamond:["Diamond","Intan","ألماس"],
+g_morganite:["Morganite","Morganit","مورغانيت"],g_citrine:["Citrine","Sitrin","سترين"],g_starsapphire:["Star sapphire","Nilam bintang","ياقوت نجمي"],g_opal:["Opal","Opal","أوبال"],g_mixed:["Mixed collection","Koleksi campuran","مجموعة متنوعة"],
+pgTitle:["Progress & rhythm","Kemajuan & irama","التقدم والمواظبة"],pgCur:["Current rhythm","Irama semasa","المواظبة الحالية"],pgBest:["Best","Terbaik","الأفضل"],
+pgDays:["days","hari","أيام"],pgWeek:["This week","Minggu ini","هذا الأسبوع"],pgNote:["A single missed day never breaks your rhythm.","Sehari terlepas tidak memutuskan irama anda.","يومٌ فائت واحد لا يقطع مواظبتك."],
+pgLess:["Less","Kurang","أقل"],pgMore:["More","Lebih","أكثر"],
+rtTitle:["Guided routines","Rutin berpandu","الأوراد المتتابعة"],rtSub:["Counts each step in turn and moves on by itself.","Mengira setiap langkah satu demi satu dan beralih sendiri.","تعدّ كل خطوة بالتتابع وتنتقل تلقائيًا."],
+r_after:["After prayer","Selepas solat","بعد الصلاة"],r_hundreds:["Three hundreds","Tiga ratus","ثلاث مئات"],
+rtStart:["Start","Mula","ابدأ"],rtNew:["＋ Build a routine","＋ Bina rutin","＋ ابنِ ورودًا"],rtLeave:["Leave routine","Keluar rutin","مغادرة الورد"],
+rtNext:["Next:","Seterusnya:","التالي:"],rtDone:["Routine complete","Rutin selesai","اكتمل الورد"],rtName:["Routine name","Nama rutin","اسم الورد"],
+rtAdd:["＋ Add step","＋ Tambah langkah","＋ أضف خطوة"],rtSave:["Save routine","Simpan rutin","حفظ الورد"],rtEnded:["Routine ended","Rutin ditamatkan","انتهى الورد"],
+rtBuild:["Build a routine","Bina rutin","ابنِ ورودًا"],rtStep:["Step","Langkah","الخطوة"]
+};
+let LANG=0;
+const t=k=>{const e=D[k];return e?(e[LANG]||e[0]):k};
+const LOC=()=>LOCALES[LANGS[LANG]];
+const fmt=n=>Number(n||0).toLocaleString(LOC());
+const todayKey=()=>new Date().toLocaleDateString("en-CA");
+
 /* ---------------- state ---------------- */
-let state={count:0,target:33,active:"sub",paused:false,gem:"emerald",appearance:"dark",sound:false,haptics:true,animation:true,awake:true,
-  dailyGoal:100,custom:[],sessions:[],journal:[],lifetime:0,completed:0};
-try{
-  const saved=JSON.parse(localStorage.getItem(STORE)||"null");
-  if(saved){
-    state={...state,...saved};
-    if(saved.theme==="light")state.appearance="light";          // migrate v1 theme field
-    if(!saved.gem&&GEMS.includes(saved.theme))state.gem=saved.theme;
+const defaults=()=>({count:0,target:33,active:"sub",paused:false,gem:"emerald",appearance:"dark",lang:null,sound:false,haptics:true,animation:true,awake:true,
+  quality:"auto",autoLite:false,big:false,hc:false,tapAnywhere:false,handsfree:false,dimmer:true,dailyGoal:100,
+  custom:[],sessions:[],journal:[],lifetime:0,completed:0,daily:null,owned:[],routine:null,routines:[],lastBackup:null,nudgeDay:null});
+function normalize(o){
+  o=o&&typeof o==="object"?o:{};
+  const st={...defaults(),...o};
+  if(o.theme==="light"&&!o.appearance)st.appearance="light";                 // migrate v1 theme field
+  if(!o.gem&&GEMS.includes(o.theme))st.gem=o.theme;
+  st.target=Math.max(1,Math.min(10000,Math.floor(st.target)||33));
+  st.count=Math.max(0,Math.min(st.target,Math.floor(st.count)||0));
+  st.lifetime=Math.max(0,Math.floor(st.lifetime)||0);
+  st.paused=false;
+  ["custom","sessions","journal","routines","owned"].forEach(k=>{if(!Array.isArray(st[k]))st[k]=[]});
+  if(!LANGS.includes(st.lang)){const n=(navigator.language||"en").toLowerCase();st.lang=n.startsWith("ar")?"ar":(n.startsWith("ms")||n.startsWith("id"))?"ms":"en"}
+  if(!st.daily||typeof st.daily!=="object"||Array.isArray(st.daily)){
+    st.daily={};st.sessions.forEach(s=>{if(s&&s.day)st.daily[s.day]=(st.daily[s.day]||0)+(Number(s.count)||0)});
+    if(st.count)st.daily[todayKey()]=(st.daily[todayKey()]||0)+st.count;
   }
-}catch(e){}
-if(!GEMS.includes(state.gem))state.gem="emerald";
-state.target=Math.max(1,Math.min(10000,Math.floor(state.target)||33));
-state.count=Math.max(0,Math.min(state.target,Math.floor(state.count)||0));
-state.paused=false;
+  const keys=Object.keys(st.daily).sort();if(keys.length>400)keys.slice(0,keys.length-400).forEach(k=>delete st.daily[k]);
+  RARE.forEach(r=>{if(st.lifetime>=r.at&&!st.owned.includes(r.id))st.owned.push(r.id)});
+  if(!GEMS.includes(st.gem)||(RARE.some(r=>r.id===st.gem)&&!st.owned.includes(st.gem)))st.gem="emerald";
+  if(!["auto","high","lite"].includes(st.quality))st.quality="auto";
+  return st;
+}
+let state;
+try{state=normalize(JSON.parse(localStorage.getItem(STORE)||"null"))}catch(e){state=normalize(null)}
+LANG=LANGS.indexOf(state.lang);
 
 let startedAt=null,activeCat="All",L=null,W=0,H=0;
 let active=[];                        // original indices of jewels still on the grid (ascending)
 let removedStack=[];                  // for undo
 const els=new Map(), fxMap=new Map();
-let nextEl=null, deferredInstall=null;
+let nextEl=null, deferredInstall=null, lastAct=Date.now();
 
 const mq=window.matchMedia("(prefers-reduced-motion: reduce)");
 const reduced=()=>mq.matches||!state.animation;
-const todayKey=()=>new Date().toLocaleDateString("en-CA");
+let autoLite=!!state.autoLite;
+const lite=()=>state.quality==="lite"||(state.quality==="auto"&&autoLite);
+const minP=()=>state.big?56:34;       // smallest comfortable touch cell before the grid scrolls instead of shrinking
 const allDhikr=()=>[...standard,...state.custom];
 const current=()=>allDhikr().find(d=>d.id===state.active)||standard[0];
-const fmt=n=>Number(n||0).toLocaleString();
+const dName=id=>{const d=allDhikr().find(x=>x.id===id);return d?d.name:id};
 const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const matFor=i=>state.gem==="mixed"?MATS[i%MATS.length]:state.gem;
+const owned=g=>g==="mixed"||BASE.includes(g)||state.owned.includes(g);
+const ownedGems=()=>[...BASE,...RARE.map(r=>r.id).filter(id=>state.owned.includes(id))];
+const matFor=i=>{if(state.gem!=="mixed")return state.gem;const u=ownedGems();return u[i%u.length]};
+const meaningOf=d=>LANG===1?(d.ms||d.en||""):LANG===2?(d.custom?(d.en||""):""):(d.en||"");
 
 let pt=0;
 function persist(){if(!pt)pt=setTimeout(flush,200)}
@@ -311,39 +506,71 @@ addEventListener("pagehide",flush);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)flush();else if(state.count>0)wake()});
 
 let toastT=0;
-function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2100)}
+function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2300)}
+let srT=0;
+function announce(m){clearTimeout(srT);srT=setTimeout(()=>{$("sr").textContent=m},320)}
+
+/* ---------------- daily totals, streaks ---------------- */
+function addDaily(d){const k=todayKey();state.daily[k]=Math.max(0,(state.daily[k]||0)+d)}
+const todayCount=()=>state.daily[todayKey()]||0;
+const dayNum=k=>{const [y,m,d]=k.split("-").map(Number);return Date.UTC(y,m-1,d)/864e5};
+// Rhythm: consecutive active days where a single missed day is forgiven (two misses in a row end the run).
+function streaks(){
+  const days=Object.keys(state.daily).filter(k=>state.daily[k]>0).sort();
+  if(!days.length)return{cur:0,best:0};
+  let best=0,run=0,prev=null;
+  for(const k of days){const v=dayNum(k);run=(prev!==null&&v-prev<=2)?run+1:1;best=Math.max(best,run);prev=v}
+  return{cur:(dayNum(todayKey())-prev<=2)?run:0,best};
+}
+function weekTotal(){let s=0;const now=new Date();for(let i=0;i<7;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);s+=state.daily[d.toLocaleDateString("en-CA")]||0}return s}
 
 /* ---------------- feedback (haptics, sound, wake lock) ---------------- */
 let actx=null;
+function audio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=actx||new C();if(actx.state==="suspended")actx.resume();return actx}catch(e){return null}}
 function tone(){
-  if(!state.sound)return;
-  try{
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    actx=actx||new C();if(actx.state==="suspended")actx.resume();
-    const t=actx.currentTime;
-    [[880,.035],[1320,.015]].forEach(([f,v])=>{
-      const o=actx.createOscillator(),g=actx.createGain();o.type="sine";o.frequency.value=f;
-      g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+.28);
-      o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+.3);
-    });
+  if(!state.sound)return;const c=audio();if(!c)return;
+  try{const t0=c.currentTime;
+    [[880,.035],[1320,.015]].forEach(([f,v])=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.0008,t0+.28);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.3)});
   }catch(e){}
 }
-const buzz=p=>{if(state.haptics&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}};
+function chime(big){
+  if(!state.sound)return;const c=audio();if(!c)return;
+  try{const notes=big?[523.25,659.25,783.99,1046.5]:[659.25,880];
+    notes.forEach((f,i)=>{const t0=c.currentTime+i*.13,o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.05,t0+.03);g.gain.exponentialRampToValueAtTime(.0005,t0+1.1);
+      o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+1.15)});
+  }catch(e){}
+}
+const buzz=p=>{if(state.haptics&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))try{navigator.vibrate(p)}catch(e){}};
 let wl=null;
 async function wake(){if(!state.awake||!navigator.wakeLock||wl)return;try{wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}catch(e){}}
 
-/* ---------------- theme ---------------- */
+/* ---------------- theme & language ---------------- */
 function applyTheme(){
-  document.body.classList.toggle("light",state.appearance==="light");
-  document.body.classList.toggle("calm",reduced());
-  document.body.dataset.gem=state.gem;
+  const b=document.body;
+  b.classList.toggle("light",state.appearance==="light");
+  b.classList.toggle("calm",reduced());
+  b.classList.toggle("lite",lite());
+  b.classList.toggle("big",!!state.big);
+  b.classList.toggle("hc",!!state.hc);
+  b.dataset.gem=state.gem;
   document.querySelector('meta[name=theme-color]').content=state.appearance==="light"?"#f4f1e8":"#081d19";
 }
 function refreshMaterials(){
   els.forEach((el,i)=>{el.className="jewel m-"+matFor(i)+(el===nextEl?" next":"");el.querySelector("use").setAttribute("href","#g-"+matFor(i))});
 }
+function applyLang(){
+  LANG=Math.max(0,LANGS.indexOf(state.lang));
+  const h=document.documentElement;h.lang=LANGS[LANG];h.dir=LANG===2?"rtl":"ltr";
+  document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=t(e.dataset.i18n)});
+  document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",t(e.dataset.i18nAria))});
+  document.title="NOOR — "+(LANG===2?"الذكر والتسبيح":LANG===1?"Zikir & Tasbih":"Dhikr & Tasbih");
+  renderDhikr();updateCount();
+}
 
 /* ---------------- gemstone cuts (generated once, reused by every jewel) ---------------- */
+const ANCH={};   // per-gem sparkle anchor points (facet corners & edges), in 0-100 gem space
 (function buildGems(){
   const TAU=Math.PI*2,LIGHT=-3*Math.PI/4;
   const GEO={
@@ -384,6 +611,7 @@ function refreshMaterials(){
       }
     }
     const last=rings[rings.length-1],tbl=last.filter((_,i)=>i%2===0);
+    ANCH[id]=[].concat(...rings).concat(rings[0].map((p,i)=>[(p[0]+rings[1][i][0])/2,(p[1]+rings[1][i][1])/2]));
     out+=table(tbl);
     const outline=Array.from({length:N*3},(_,i)=>{const q=P(i/(N*3)*TAU);return[50+q[0],50+q[1]]});
     const c=tbl[0],d=tbl[2];
@@ -400,31 +628,69 @@ function refreshMaterials(){
     }
     const t=rings[rings.length-1];
     out+=table(t);
+    ANCH[id]=[].concat(...rings).concat(rings[0].map((p,i)=>{const q=rings[0][(i+1)%8];return[(p[0]+q[0])/2,(p[1]+q[1])/2]}));
     const gl='<polygon points="'+pts([t[0],t[1],[50,50]])+'" fill="#fff" opacity=".3"/><polygon points="'+pts([t[2],t[3],t[4],[50,50]])+'" fill="#000" opacity=".12"/>';
     return wrap("emerald",poly,out,gl);
+  }
+  GEO.marquise=t=>{const x=46*Math.cos(t);return[x,Math.sign(Math.sin(t))*(Math.sqrt(2704-x*x)-24.2)]};
+  const ell=(cx,cy,rx,ry,n)=>Array.from({length:n},(_,i)=>{const a=i/n*TAU;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+  const rotPt=(p,c,deg)=>{const a=deg*Math.PI/180,dx=p[0]-c[0],dy=p[1]-c[1];return[c[0]+dx*Math.cos(a)-dy*Math.sin(a),c[1]+dx*Math.sin(a)+dy*Math.cos(a)]};
+  // rose cut: a faceted hexagonal dome, no flat table
+  function rose(id){
+    const hex=(r,off)=>Array.from({length:6},(_,i)=>{const a=(i+off)/6*TAU;return[50+r*Math.cos(a),50+r*Math.sin(a)]});
+    const O=hex(47,.5),M=hex(27,1);let out="",seed=0;
+    for(let i=0;i<6;i++){const i1=(i+1)%6,im=(i+5)%6;
+      out+=facet([O[i],O[i1],M[i]],seed++)+facet([M[im],M[i],O[i]],seed++)+facet([M[i],M[i1],[50,50]],seed++);}
+    ANCH[id]=[].concat(O,M,[[50,50]],O.map((p,i)=>[(p[0]+M[i][0])/2,(p[1]+M[i][1])/2]));
+    return wrap(id,O,out,'<polygon points="'+pts(hex(9,.5))+'" fill="#fff" opacity=".32"/>');
+  }
+  // cabochon: smooth polished dome, optionally with a six-rayed star (star sapphire) or colour-play (opal)
+  function cabochon(id,star){
+    const outline=ell(50,50,46,39,48);
+    let out='<polygon points="'+pts(outline)+'" style="fill:var(--c3)"/>'
+      +'<polygon points="'+pts(ell(47,47,38,31,48))+'" style="fill:var(--c2)" opacity=".92"/>'
+      +'<polygon points="'+pts(ell(44,43,27,21,40))+'" style="fill:var(--c1)" opacity=".75"/>'
+      +'<polygon points="'+pts(ell(41,40,14,10,32))+'" style="fill:var(--hi)" opacity=".5"/>';
+    let gl='<polygon points="'+pts(ell(33,33,11,4.5,24).map(p=>rotPt(p,[33,33],-35)))+'" fill="#fff" opacity=".8"/>';
+    const anc=[[50,50],[28,38],[38,30],[62,40],[70,52],[44,66],[55,28],[22,50],[78,50]];
+    if(star){
+      [0,60,120].forEach(a=>{
+        const r=[[-34,0],[0,-2.4],[34,0],[0,2.4]].map(p=>rotPt([50+p[0],50+p[1]],[50,50],a));
+        gl+='<polygon points="'+pts(r)+'" fill="#fff" opacity=".6"/>';
+      });
+      gl+='<polygon points="'+pts(ell(50,50,4,4,12))+'" fill="#fff" opacity=".85"/>';
+      [0,60,120,180,240,300].forEach(a=>anc.push(rotPt([84,50],[50,50],a)));
+    }else{
+      [["#ff7bd0",36,46,9],["#6ee7ff",58,40,8],["#9dff8a",52,62,9],["#ffe56b",33,60,6],["#b58cff",68,56,6],["#ff9b6e",46,30,5]].forEach(d=>{
+        out+='<polygon points="'+pts(ell(d[1],d[2],d[3],d[3]*.8,14))+'" fill="'+d[0]+'" opacity=".5"/>';anc.push([d[1],d[2]]);
+      });
+    }
+    ANCH[id]=anc;
+    return wrap(id,outline,out,gl);
   }
   const html=
     stepCut("emerald",OCT,[1,.8,.62,.44])+
     brilliant("sapphire",GEO.oval,16,[1,.72,.45])+
     brilliant("ruby",GEO.cushion,16,[1,.74,.47])+
     brilliant("amethyst",GEO.pear,16,[1,.72,.44])+
-    brilliant("diamond",GEO.round,16,[1,.74,.5,.3]);
+    brilliant("diamond",GEO.round,16,[1,.74,.5,.3])+
+    rose("morganite")+brilliant("citrine",GEO.marquise,16,[1,.72,.45])+cabochon("starsapphire",true)+cabochon("opal",false);
   document.getElementById("gdefs").insertAdjacentHTML("beforeend",html);
 })();
 
 /* ---------------- grid: dynamic fitting ---------------- */
 function lowerBound(a,v){let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;if(a[m]<v)lo=m+1;else hi=m}return lo}
 
-// Choose the column count / cell size that fits all n jewels in W×H; if the cell would fall under MINP, scroll instead.
+// Choose the column count / cell size that fits all n jewels in W×H; if the cell would fall under minP(), scroll instead.
 function fit(n){
-  const maxP=Math.max(MINP,Math.min(150,Math.min(W,H)*.6));
-  const maxC=Math.max(1,Math.floor(W/MINP));
+  const maxP=Math.max(minP(),Math.min(150,Math.min(W,H)*.6));
+  const maxC=Math.max(1,Math.floor(W/minP()));
   let best=null;
   for(let c=1;c<=Math.min(Math.max(n,1),maxC);c++){
     const r=Math.ceil(n/c),p=Math.min(W/c,H/r,maxP);
     if(!best||p>best.p+.01)best={p,c};
   }
-  if(best&&best.p>=MINP)return{p:Math.floor(best.p),c:best.c,scroll:false};
+  if(best&&best.p>=minP())return{p:Math.floor(best.p),c:best.c,scroll:false};
   const c=maxC;return{p:W/c,c,scroll:true};
 }
 function adopt(f,n){
@@ -460,7 +726,8 @@ function render(forced){
     const row=Math.floor(r/L.c),col=r%L.c;
     const shift=(row===rows-1&&lastCnt<L.c)?(L.c-lastCnt)*L.p/2:0;
     if(el._p!==L.p){el.style.width=el.style.height=L.p+"px";el._p=L.p}
-    el.style.transform=`translate3d(${L.offX+col*L.p+shift}px,${L.offY+row*L.p}px,0)`;
+    const px=L.offX+col*L.p+shift,py=L.offY+row*L.p;el._x=px;el._y=py;
+    el.style.transform=`translate3d(${px}px,${py}px,0)`;
   }
   els.forEach((el,idx)=>{if(!wanted.has(idx)){el.remove();els.delete(idx);if(el===nextEl)nextEl=null}});
   if(fresh.length){void inner.offsetWidth;fresh.forEach(el=>{el.style.transition=""})}
@@ -473,12 +740,60 @@ function requestRender(f){rForce=rForce||!!f;if(rq)return;rq=requestAnimationFra
 function makeJewel(idx){
   const el=document.createElement("div");
   el.className="jewel m-"+matFor(idx);el.dataset.i=idx;
-  el.innerHTML='<i class="gglow"></i><i class="gshadow"></i><svg class="gem" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-'+matFor(idx)+'"/></svg><i class="glint"></i>';
+  el.innerHTML='<i class="gglow"></i><i class="gshadow"></i><svg class="gem" viewBox="0 0 100 100" aria-hidden="true"><use href="#g-'+matFor(idx)+'"/></svg>';
   if(revive.has(idx)){revive.delete(idx);
     el.querySelector(".gem").animate([{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"scale(1)"}],{duration:420,easing:"cubic-bezier(.2,.8,.3,1)"});}
   return el;
 }
 const revive=new Set();
+
+/* ---------------- randomised sparkles ----------------
+   One lightweight scheduler picks a random visible gem at random intervals and drops a short-lived sparkle
+   on a facet corner / edge of that gem's own cut. Nothing loops per jewel, so it stays cheap on phones. */
+let live=0;
+function sparkle(el,o){
+  if(!el||!el.isConnected)return;
+  o=o||{};
+  const pts=ANCH[matFor(+el.dataset.i)];if(!pts)return;
+  const a=pts[(Math.random()*pts.length)|0];
+  const x=Math.max(10,Math.min(90,a[0]+(Math.random()-.5)*6)),y=Math.max(10,Math.min(90,a[1]+(Math.random()-.5)*6));
+  const p=el._p||el.offsetWidth||40,r=Math.random();
+  const shape=o.big?"star":r<.38?"star":r<.68?"glint":"soft";
+  const size=p*(o.big?.32+Math.random()*.12:.08+Math.random()*.16);
+  const peak=o.big?1:.5+Math.random()*.5;
+  const dur=(shape==="soft"?900:500)+Math.random()*(shape==="soft"?1000:800);
+  const rot=shape==="soft"?0:shape==="glint"?Math.random()*180:Math.random()*50-25;
+  const s=document.createElement("b");s.className="sp sp-"+shape;
+  s.style.cssText=`left:${7+x*.86}%;top:${7+y*.86}%;width:${size}px;height:${size}px;margin:${-size/2}px 0 0 ${-size/2}px`;
+  el.appendChild(s);live++;
+  const an=s.animate([
+    {opacity:0,transform:`rotate(${rot}deg) scale(.15)`},
+    {opacity:peak,transform:`rotate(${rot+8}deg) scale(1)`,offset:.2},
+    {opacity:peak*(.3+Math.random()*.4),transform:`rotate(${rot+14}deg) scale(.8)`,offset:.48},
+    {opacity:peak*.9,transform:`rotate(${rot+20}deg) scale(.95)`,offset:.62},
+    {opacity:0,transform:`rotate(${rot+30}deg) scale(.2)`}
+  ],{duration:dur,delay:o.delay||0,fill:"both",easing:"ease-in-out"});
+  an.onfinish=an.oncancel=()=>{s.remove();live--};
+  if(o.big){   // brilliant flash: the whole stone catches the light for a moment
+    const g=el.querySelector(".gem"),w=el.querySelector(".gglow");
+    if(g&&!el.classList.contains("lit"))g.animate([{filter:"brightness(1)"},{filter:"brightness(1.3)",offset:.3},{filter:"brightness(1)"}],{duration:dur,delay:o.delay||0});
+    if(w)w.animate([{opacity:.26},{opacity:.65,offset:.3},{opacity:.26}],{duration:dur,delay:o.delay||0});
+  }
+}
+let sparkT=0;
+function sparkLoop(){
+  clearTimeout(sparkT);
+  const n=els.size;
+  if(n&&!reduced()&&!lite()&&!document.hidden&&live<18){
+    const arr=[...els.values()],el=arr[(Math.random()*arr.length)|0],roll=Math.random();
+    if(roll<.1){sparkle(el,{big:true});sparkle(el,{delay:140+Math.random()*200})}
+    else if(roll<.28){const k=2+(Math.random()*2|0);for(let i=0;i<k;i++)sparkle(el,{delay:i*(70+Math.random()*240)})}
+    else sparkle(el);
+  }
+  const rate=Math.min(6,Math.max(1.2,n/5))*(dimOn?.25:1);                    // sparkles per second across the whole grid
+  sparkT=setTimeout(sparkLoop,1000/rate*(.4+Math.random()*1.2));
+}
+
 
 function initGrid(){
   els.forEach(e=>e.remove());els.clear();
@@ -492,7 +807,21 @@ function initGrid(){
 }
 
 /* ---------------- the rise-and-dissolve animation ---------------- */
-function ascend(el,idx){
+let monRaf=0,monSamples=[];
+// In "auto" quality, watch frame times while animations run and drop to Lite effects on slow phones.
+function monitor(){
+  if(monRaf||state.quality!=="auto"||autoLite)return;
+  let last=performance.now(),skip=8;monSamples=[];
+  const loop=now=>{
+    const d=now-last;last=now;
+    if(skip>0)skip--;else if(d<250)monSamples.push(d);
+    if(monSamples.length>=70){monSamples.sort((a,b)=>a-b);const med=monSamples[35];monSamples=[];
+      if(med>36){autoLite=true;state.autoLite=true;persist();applyTheme();toast(t("liteOn"))}}
+    monRaf=(fxMap.size||live>0)&&!autoLite?requestAnimationFrame(loop):0;
+  };
+  monRaf=requestAnimationFrame(loop);
+}
+function ascend(el,idx,final){
   const s=el.offsetWidth||(L?L.p:60);
   const m=new DOMMatrix(getComputedStyle(el).transform);
   const X=m.m41,Y=m.m42-(L&&L.scroll?scrollEl.scrollTop:0);
@@ -501,16 +830,17 @@ function ascend(el,idx){
   el.style.transform=`translate3d(${X}px,${Y}px,0)`;
   fx.appendChild(el);
   const done=()=>{el.remove();fxMap.delete(idx)};
-  if(reduced()){
-    const a=el.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"});
+  if(reduced()||lite()){
+    const a=reduced()?el.animate([{opacity:1},{opacity:0}],{duration:160,fill:"forwards"})
+      :el.animate([{transform:`translate3d(${X}px,${Y}px,0)`,opacity:1},{transform:`translate3d(${X}px,${Y-s*1.1}px,0) scale(1.15)`,opacity:0}],{duration:520,easing:"ease-out",fill:"forwards"});
     a.onfinish=a.oncancel=done;fxMap.set(idx,{el,a});return;
   }
-  const rise=Math.max(64,s*1.75),D=1000;
+  const rise=final?Math.max(130,s*3.3):Math.max(64,s*1.75),D=final?2500:1000,sc=final?1.9:1.24;
   const a=el.animate([
     {transform:`translate3d(${X}px,${Y}px,0) scale(1)`,opacity:1,offset:0},
     {transform:`translate3d(${X}px,${Y-rise*.07}px,0) scale(1.07)`,opacity:1,offset:.12},
-    {transform:`translate3d(${X}px,${Y-rise*.55}px,0) scale(1.14)`,opacity:.85,offset:.55},
-    {transform:`translate3d(${X}px,${Y-rise}px,0) scale(1.24)`,opacity:0,offset:1}
+    {transform:`translate3d(${X}px,${Y-rise*.55}px,0) scale(${1+(sc-1)*.6})`,opacity:.85,offset:.55},
+    {transform:`translate3d(${X}px,${Y-rise}px,0) scale(${sc})`,opacity:0,offset:1}
   ],{duration:D,easing:"cubic-bezier(.3,.55,.25,1)",fill:"forwards"});
   a.onfinish=a.oncancel=done;
   fxMap.set(idx,{el,a});
@@ -519,8 +849,13 @@ function ascend(el,idx){
     {filter:"brightness(1)",transform:"rotateY(0deg)"},
     {filter:"brightness(1.75) saturate(1.25)",transform:"rotateY(22deg)",offset:.16},
     {filter:"brightness(1.3)",transform:"rotateY(78deg)"}],{duration:D,easing:"ease-in",fill:"forwards"});
-  const t=document.createElement("i");t.className="trail";el.appendChild(t);
-  t.animate([{opacity:0,transform:"scaleY(.1)"},{opacity:.75,transform:"scaleY(.7)",offset:.25},{opacity:0,transform:"scaleY(1.15)"}],{duration:D,fill:"forwards"});
+  const tr=document.createElement("i");tr.className="trail";el.appendChild(tr);
+  tr.animate([{opacity:0,transform:"scaleY(.1)"},{opacity:.75,transform:"scaleY(.7)",offset:.25},{opacity:0,transform:"scaleY(1.15)"}],{duration:D,fill:"forwards"});
+  if(final){   // the last gem of a round dissolves slowly, with an expanding halo of light
+    const h=document.createElement("i");h.className="halo";el.appendChild(h);
+    h.animate([{opacity:0,transform:"scale(.4)"},{opacity:.85,transform:"scale(1.2)",offset:.3},{opacity:0,transform:"scale(2.8)"}],{duration:D,easing:"ease-out",fill:"forwards"});
+    for(let k=0;k<6;k++)sparkle(el,{delay:k*230,big:k%2===0});
+  }else{for(let k=0;k<3;k++)sparkle(el,{delay:k*90,big:k===0})}
   if(fxMap.size<12){
     for(let k=0;k<4;k++){
       const sp=document.createElement("b");sp.className="spk";
@@ -531,6 +866,58 @@ function ascend(el,idx){
         {duration:650+Math.random()*450,delay:Math.random()*140,fill:"both"});
     }
   }
+  monitor();
+}
+
+/* ---------------- milestones ---------------- */
+function milestoneOf(n){
+  const T=state.target;if(n>=T)return null;
+  if(n===Math.floor(T/2)&&T>=20)return"half";
+  if((n===33&&T>33)||(n===99&&T>99))return"mark";
+  return null;
+}
+// a soft wave of light that travels outward across the whole grid
+function ripple(){
+  if(reduced()||lite()||!L)return;
+  const st=L.scroll?scrollEl.scrollTop:0,cx=W/2,cy=H/2+st;let md=1;const arr=[];
+  els.forEach(el=>{const x=(el._x||0)+(el._p||40)/2,y=(el._y||0)+(el._p||40)/2,d=Math.hypot(x-cx,y-cy);arr.push([el,d]);if(d>md)md=d});
+  arr.slice(0,160).forEach(([el,d])=>{
+    const dl=d/md*700,g=el.querySelector(".gem");
+    if(g)g.animate([{filter:"brightness(1)"},{filter:"brightness(1.55)",offset:.35},{filter:"brightness(1)"}],{duration:760,delay:dl});
+    sparkle(el,{delay:dl,big:Math.random()<.25});
+  });
+}
+function checkUnlocks(){
+  RARE.forEach(r=>{
+    if(state.lifetime>=r.at&&!state.owned.includes(r.id)){
+      state.owned.push(r.id);toast(t("newGem")+" "+t("g_"+r.id));chime(true);buzz([20,40,20,40]);ripple();
+      if(state.gem==="mixed")refreshMaterials();
+    }
+  });
+}
+
+/* ---------------- guided routines ---------------- */
+const allRoutines=()=>[...ROUT.map(r=>({...r,builtin:true,name:t("r_"+r.id)})),...state.routines];
+const routineObj=()=>state.routine?allRoutines().find(r=>r.id===state.routine.id)||null:null;
+function applyStep(){
+  const r=routineObj();if(!r){state.routine=null;updateCount();return}
+  const s=r.steps[Math.min(state.routine.step,r.steps.length-1)];
+  state.active=s[0];state.target=s[1];state.count=0;state.paused=false;startedAt=null;
+  renderDhikr();initGrid();updateCount();persist();
+}
+function startRoutine(id){
+  if(state.count>0&&state.count<state.target&&!confirm(t("confirmNew")))return false;
+  if(state.count>0)saveSession(state.count>=state.target);
+  state.routine={id,step:0};$("completion").classList.remove("show");applyStep();
+  const r=routineObj();if(r)toast(t("rtStep")+" 1/"+r.steps.length+" · "+dName(r.steps[0][0]));
+  return true;
+}
+// when a step's target is reached, save it and flow into the next step automatically
+function stepDone(){
+  const r=routineObj();if(!r||state.routine.step>=r.steps.length-1)return false;
+  saveSession(true);state.routine.step++;applyStep();
+  toast(t("rtNext")+" "+dName(state.active));buzz([20,40,20]);chime(false);
+  return true;
 }
 
 /* ---------------- counting ---------------- */
@@ -540,36 +927,44 @@ function count(idx,viaButton){
   const pos=lowerBound(active,idx);
   if(active[pos]!==idx)return false;                      // already counted: never double-count
   active.splice(pos,1);
-  state.count++;state.lifetime++;
+  state.count++;state.lifetime++;addDaily(1);
   removedStack.push(idx);if(removedStack.length>500)removedStack.shift();
   if(!startedAt){startedAt=Date.now();wake()}
+  const final=state.count>=state.target;
   const el=els.get(idx);
-  if(el){els.delete(idx);if(el===nextEl)nextEl=null;ascend(el,idx)}
+  if(el){els.delete(idx);if(el===nextEl)nextEl=null;ascend(el,idx,final)}
   if(viaButton&&L&&L.scroll&&scrollEl.scrollTop>4)scrollEl.scrollTo({top:0,behavior:reduced()?"auto":"smooth"});
-  buzz(10);tone();
-  bump();updateCount();requestRender();persist();
-  if(state.count>=state.target){buzz([30,60,30]);setTimeout(showCompletion,reduced()?250:1100)}
+  buzz(10);tone();bump();updateCount();requestRender();persist();
+  checkUnlocks();
+  const ms=milestoneOf(state.count);
+  if(ms){ripple();chime(false);buzz([15,30,15]);if(ms==="half")toast(t("half"))}
+  announce(fmt(state.count)+" "+t("of")+" "+fmt(state.target));
+  if(final){
+    buzz([30,60,30]);chime(true);
+    const r=routineObj(),lastStep=!r||state.routine.step>=r.steps.length-1;
+    setTimeout(showCompletion,reduced()?250:(lastStep?(lite()?700:2400):1400));
+  }
   return true;
 }
 function bump(){if(reduced())return;$("count").animate([{transform:"scale(1)"},{transform:"scale(1.07)"},{transform:"scale(1)"}],{duration:160})}
 
 function undo(){
-  if(!removedStack.length||!state.count){toast("Nothing to undo.");return}
+  if(!removedStack.length||!state.count){toast(t("noUndo"));return}
   const idx=removedStack.pop();
   const f=fxMap.get(idx);if(f)f.a.cancel();
   active.splice(lowerBound(active,idx),0,idx);
   revive.add(idx);
-  state.count--;state.lifetime=Math.max(0,state.lifetime-1);
+  state.count--;state.lifetime=Math.max(0,state.lifetime-1);addDaily(-1);
   $("completion").classList.remove("show");
   if(L&&L.scroll)scrollEl.scrollTo({top:0});
   updateCount();requestRender();persist();
 }
 function reset(){
   if(!state.count)return;
-  if(!confirm("Reset this session's count?"))return;
-  state.lifetime=Math.max(0,state.lifetime-state.count);
+  if(!confirm(t("confirmReset")))return;
+  state.lifetime=Math.max(0,state.lifetime-state.count);addDaily(-state.count);
   state.count=0;startedAt=null;$("completion").classList.remove("show");
-  initGrid();updateCount();persist();toast("Counter reset");
+  initGrid();updateCount();persist();toast(t("counterReset"));
 }
 function saveSession(completed){
   if(!state.count)return;
@@ -582,174 +977,342 @@ function saveSession(completed){
 }
 function endSession(completed,msg){
   saveSession(completed);
+  state.routine=null;
   state.count=0;state.paused=false;startedAt=null;
   $("completion").classList.remove("show");
   initGrid();updateCount();persist();if(msg)toast(msg);
 }
-function todayCount(){const k=todayKey();return state.sessions.filter(s=>s.day===k).reduce((a,s)=>a+s.count,0)+state.count}
-
 function showCompletion(){
   if(state.count<state.target||$("completion").classList.contains("show"))return;
-  const secs=startedAt?Math.round((Date.now()-startedAt)/1000):0;
+  if(stepDone())return;
+  doneReady=true;updateCount();
+  const r=routineObj(),secs=startedAt?Math.round((Date.now()-startedAt)/1000):0;
+  $("cHeading").textContent=r?t("rtDone"):t("done");
+  $("cMsg").textContent=t(r?"routDoneMsg":"doneMsg");
   $("completeCount").textContent=fmt(state.count);
-  $("completeTime").textContent=secs<60?secs+"s":Math.floor(secs/60)+"m "+(secs%60)+"s";
+  $("completeTime").textContent=secs<60?fmt(secs)+"s":fmt(Math.floor(secs/60))+"m "+fmt(secs%60)+"s";
   $("completeTotal").textContent=fmt(todayCount());
   $("completion").classList.add("show");
 }
 
 /* ---------------- chrome (text, progress, overlays) ---------------- */
+let doneReady=false;
 function updateCount(){
-  const t=state.target;
+  const T=state.target;
+  if(state.count<T)doneReady=false;
   $("count").textContent=fmt(state.count);
-  $("targetLabel").textContent=fmt(t);$("targetChip").textContent=fmt(t);
-  $("barFill").style.width=Math.min(100,state.count/t*100)+"%";
+  $("targetLabel").textContent=fmt(T);$("targetChip").textContent=fmt(T);
+  $("barFill").style.width=Math.min(100,state.count/T*100)+"%";
   $("todayTotal").textContent=fmt(todayCount());$("dailyGoalLabel").textContent=fmt(state.dailyGoal);
+  const st=streaks();$("streakMini").textContent=st.cur>0?" · ✦ "+fmt(st.cur):"";
   $("pauseMsg").classList.toggle("show",state.paused);
-  $("doneMsg").classList.toggle("show",state.count>=t&&!state.paused);
-  $("pauseBtn").innerHTML=(state.paused?"▶":"Ⅱ")+"<small>"+(state.paused?"Resume":"Pause")+"</small>";
-  $("soundBtn").textContent=state.sound?"♫":"♪";
-  $("soundBtn").style.opacity=state.sound?1:.55;
+  $("doneMsg").classList.toggle("show",state.count>=T&&!state.paused&&doneReady);
+  $("pauseBtn").innerHTML=(state.paused?"▶":"Ⅱ")+"<small>"+t(state.paused?"resume":"pause")+"</small>";
+  $("soundBtn").textContent=state.sound?"♫":"♪";$("soundBtn").style.opacity=state.sound?1:.55;
+  const r=routineObj();
+  $("routineChip").hidden=!r;
+  if(r)$("routineChip").textContent="✧ "+fmt(state.routine.step+1)+"/"+fmt(r.steps.length);
+  $("tapBtn").setAttribute("aria-label",t("tapAria")+" — "+fmt(state.count)+" "+t("of")+" "+fmt(T));
+  $("menuBtn").classList.toggle("nudge",backupDue());
 }
 function renderDhikr(){
   const d=current();
   $("activeArabic").textContent=d.ar||"ذِكْر";
   $("activeName").textContent=d.name;
-  $("activeMeaning").textContent=d.en||"";
+  $("activeMeaning").textContent=meaningOf(d);
 }
 
 function selectDhikr(id){
   if(state.count>0&&state.count<state.target){
-    if(!confirm("Start a new dhikr? Your current count will be saved as an unfinished session."))return false;
+    if(!confirm(t("confirmNew")))return false;
     saveSession(false);
   }else if(state.count>=state.target)saveSession(true);
+  if(state.routine){state.routine=null;toast(t("rtEnded"))}
   state.active=id;state.count=0;state.paused=false;startedAt=null;
   state.target=current().target||33;
   $("completion").classList.remove("show");
-  renderDhikr();initGrid();updateCount();persist();toast(current().name+" selected");
+  renderDhikr();initGrid();updateCount();persist();toast(current().name+" ✓");
   return true;
 }
 function setTarget(v){
   v=Math.floor(Number(v));
-  if(!Number.isFinite(v)||v<1||v>10000){toast("Choose a whole number from 1 to 10,000.");return false}
+  if(!Number.isFinite(v)||v<1||v>10000){toast(t("chooseNum"));return false}
   state.target=v;state.count=Math.min(state.count,v);
   initGrid();updateCount();persist();return true;
 }
 
+/* ---------------- idle dimming (night mode) ---------------- */
+let dimOn=false;
+function wakeUp(){lastAct=Date.now();if(dimOn){dimOn=false;$("dim").classList.remove("on")}}
+function dimTick(){
+  const on=state.dimmer&&state.appearance==="dark"&&state.count>0&&!state.paused&&!bd.classList.contains("show")&&Date.now()-lastAct>45000;
+  if(on!==dimOn){dimOn=on;$("dim").classList.toggle("on",on)}
+}
+
+/* ---------------- headset / clicker counting (Media Session) ---------------- */
+let hfAudio=null;
+function silentWav(){
+  const n=8000,buf=new ArrayBuffer(44+n),v=new DataView(buf),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);
+  for(let i=0;i<n;i++)v.setUint8(44+i,128);
+  return URL.createObjectURL(new Blob([buf],{type:"audio/wav"}));
+}
+function setHandsFree(on){
+  state.handsfree=!!on;
+  const ms=navigator.mediaSession;
+  if(on){
+    if(!hfAudio){hfAudio=new Audio(silentWav());hfAudio.loop=true}
+    hfAudio.play().catch(()=>{});
+    if(ms){
+      try{ms.metadata=new MediaMetadata({title:"NOOR",artist:t("s_hf")})}catch(e){}
+      const hit=()=>{count(undefined,true);if(hfAudio&&hfAudio.paused)hfAudio.play().catch(()=>{});try{ms.playbackState="playing"}catch(e){}};
+      ["play","pause","nexttrack"].forEach(a=>{try{ms.setActionHandler(a,hit)}catch(e){}});
+      try{ms.setActionHandler("previoustrack",()=>undo())}catch(e){}
+      try{ms.playbackState="playing"}catch(e){}
+    }
+  }else{
+    if(hfAudio)hfAudio.pause();
+    if(ms)["play","pause","nexttrack","previoustrack"].forEach(a=>{try{ms.setActionHandler(a,null)}catch(e){}});
+  }
+}
+
+/* ---------------- backup, import, sync code ---------------- */
+const payload=()=>({...state,_noor:2,_at:new Date().toISOString()});
+const backupDue=()=>state.lifetime>=100&&(!state.lastBackup||Date.now()-Date.parse(state.lastBackup)>7*864e5);
+function markBackup(){state.lastBackup=new Date().toISOString();persist();updateCount()}
+function downloadBackup(){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:"application/json"}));
+  a.download="noor-dhikr-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+  markBackup();toast(t("bkSaved"));
+}
+async function shareBackup(){
+  const f=new File([JSON.stringify(payload(),null,2)],"noor-dhikr-backup.json",{type:"application/json"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:"NOOR"});markBackup();toast(t("bkSaved"))}catch(e){}}
+  else downloadBackup();
+}
+function applyImported(obj){
+  if(!obj||typeof obj!=="object"||!("sessions" in obj||"lifetime" in obj||"count" in obj)){toast(t("bkBad"));return false}
+  if(!confirm(t("bkConfirm")))return false;
+  state=normalize(obj);startedAt=null;
+  applyLang();applyTheme();refreshMaterials();initGrid();updateCount();flush();closeSheet();toast(t("bkOk"));
+  return true;
+}
+function pickBackupFile(){
+  const inp=document.createElement("input");inp.type="file";inp.accept="application/json,.json";
+  inp.onchange=async()=>{try{applyImported(JSON.parse(await inp.files[0].text()))}catch(e){toast(t("bkBad"))}};
+  inp.click();
+}
+async function encodeCode(obj){
+  let bytes=new TextEncoder().encode(JSON.stringify(obj)),pre="N0:";
+  if(window.CompressionStream){try{const cs=new CompressionStream("gzip"),w=cs.writable.getWriter();w.write(bytes);w.close();bytes=new Uint8Array(await new Response(cs.readable).arrayBuffer());pre="N1:"}catch(e){}}
+  let bin="";bytes.forEach(b=>{bin+=String.fromCharCode(b)});return pre+btoa(bin);
+}
+async function decodeCode(code){
+  code=code.replace(/\s+/g,"");const pre=code.slice(0,3);
+  if(pre!=="N0:"&&pre!=="N1:")throw new Error("bad");
+  let bytes=Uint8Array.from(atob(code.slice(3)),c=>c.charCodeAt(0));
+  if(pre==="N1:"){const ds=new DecompressionStream("gzip"),w=ds.writable.getWriter();w.write(bytes);w.close();bytes=new Uint8Array(await new Response(ds.readable).arrayBuffer())}
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
 /* ---------------- sheets ---------------- */
 const bd=$("bd"),body=$("sheetBody");
-function openSheet(html){body.innerHTML=html;bd.classList.add("show");$("sheet").scrollTop=0}
+function openSheet(html){body.innerHTML=html;bd.classList.add("show");$("sheet").scrollTop=0;wakeUp()}
 function closeSheet(){bd.classList.remove("show")}
 bd.addEventListener("click",e=>{if(e.target===bd)closeSheet()});
 body.addEventListener("click",e=>{
-  const t=e.target.closest("[data-close],[data-go],[data-pick],[data-tab],[data-target]");if(!t)return;
-  if(t.hasAttribute("data-close"))closeSheet();
-  else if(t.dataset.go)go[t.dataset.go]();
-  else if(t.dataset.pick){if(selectDhikr(t.dataset.pick))closeSheet()}
-  else if(t.dataset.tab)librarySheet(t.dataset.tab);
-  else if(t.dataset.target){if(setTarget(t.dataset.target))closeSheet()}
+  const x=e.target.closest("[data-close],[data-go],[data-pick],[data-tab],[data-target],[data-gemset],[data-start],[data-del],[data-rbdel]");if(!x)return;
+  if(x.hasAttribute("data-close"))closeSheet();
+  else if(x.dataset.go)go[x.dataset.go]();
+  else if(x.dataset.pick){if(selectDhikr(x.dataset.pick))closeSheet()}
+  else if(x.dataset.tab)librarySheet(x.dataset.tab);
+  else if(x.dataset.target){if(setTarget(x.dataset.target))closeSheet()}
+  else if(x.dataset.gemset){const g=x.dataset.gemset;if(owned(g)){state.gem=g;applyTheme();refreshMaterials();persist();boxSheet()}}
+  else if(x.dataset.start){if(startRoutine(x.dataset.start))closeSheet()}
+  else if(x.dataset.del){state.routines=state.routines.filter(r=>r.id!==x.dataset.del);if(state.routine&&state.routine.id===x.dataset.del){state.routine=null;updateCount()}persist();routinesSheet()}
+  else if(x.dataset.rbdel){readDraft();draft.steps.splice(+x.dataset.rbdel,1);if(!draft.steps.length)draft.steps.push(["sub",33]);routBuilder()}
 });
 
 function menuSheet(){
-  const item=(k,i,l)=>`<button class="mi" data-go="${k}"><span>${i}</span>${l}</button>`;
-  openSheet(`<h2>NOOR</h2><p class="sub">Dhikr · reflection · consistency</p>
-    ${item("library","☷","Dhikr library")}${item("goal","◎","Daily goal")}${item("journey","☾","Daily journey")}
-    ${item("journal","✎","Reflection journal")}${item("collection","✧","Gemstone collection")}${item("history","◷","Session history")}
-    ${item("settings","⚙","Settings")}${item("fullscreen","⛶","Full screen")}${deferredInstall?item("install","⇩","Install app"):""}
-    <div class="acts"><button class="btn" data-close>Close</button></div>`);
+  const it=(k,i,l)=>`<button class="mi" data-go="${k}"><span>${i}</span>${t(l)}</button>`;
+  openSheet(`<h2>NOOR</h2><p class="sub">${t("tagline")}</p>
+    ${it("library","☷","m_library")}${it("routines","⟳","m_routines")}${it("progress","▦","m_progress")}${it("goal","◎","m_goal")}${it("journey","☾","m_journey")}
+    ${it("journal","✎","m_journal")}${it("box","✧","m_box")}${it("history","◷","m_history")}${it("backup",backupDue()?"●":"⇅","m_backup")}
+    ${it("settings","⚙","m_settings")}${it("fullscreen","⛶","m_fullscreen")}${deferredInstall?it("install","⇩","m_install"):""}
+    <div class="acts"><button class="btn" data-close>${t("close")}</button></div>`);
 }
 function librarySheet(cat){
   activeCat=cat||"All";
   const cats=["All","Tasbih","Istighfar","Tahlil","Selawat","Dua","Custom"];
-  const names={Dua:"Dua & recitation",Custom:"My dhikr"};
   const list=allDhikr().filter(d=>activeCat==="All"||d.cat===activeCat||(activeCat==="Custom"&&d.custom));
-  openSheet(`<h2>Dhikr library</h2>
-    <div class="tabs">${cats.map(c=>`<button class="tab${c===activeCat?" on":""}" data-tab="${c}">${names[c]||c}</button>`).join("")}</div>
-    <div class="lib">${list.map(d=>`<button class="card${d.id===state.active?" sel":""}" data-pick="${d.id}"><div class="arabic" lang="ar">${esc(d.ar)||"ذِكْر"}</div><strong>${esc(d.name)}</strong><small>${esc(d.en||"Personal dhikr")} · ${d.target}</small></button>`).join("")||'<p class="sub">No custom dhikr yet.</p>'}</div>
-    <div class="acts"><button class="btn" data-go="addDhikr">＋ Custom dhikr</button><button class="btn" data-close>Close</button></div>`);
+  openSheet(`<h2>${t("libTitle")}</h2>
+    <div class="tabs">${cats.map(c=>`<button class="tab${c===activeCat?" on":""}" data-tab="${c}">${t("c_"+c)}</button>`).join("")}</div>
+    <div class="lib">${list.map(d=>`<button class="card${d.id===state.active?" sel":""}" data-pick="${d.id}"><div class="arabic" lang="ar">${esc(d.ar)||"ذِكْر"}</div><strong>${esc(d.name)}</strong><small>${esc([meaningOf(d),fmt(d.target)].filter(Boolean).join(" · "))}</small>${d.ref&&d.ref!=="General dhikr"?`<small class="ref">${esc(d.ref)}</small>`:""}</button>`).join("")||`<p class="sub">${t("noCustom")}</p>`}</div>
+    <div class="acts"><button class="btn" data-go="addDhikr">${t("addCustom")}</button><button class="btn" data-close>${t("close")}</button></div>`);
 }
 function targetSheet(){
-  openSheet(`<h2>Counting target</h2><p class="sub">Choose how many repetitions to count in this round.</p>
+  openSheet(`<h2>${t("targetTitle")}</h2><p class="sub">${t("targetSub")}</p>
     <div class="chips">${[33,34,99,100,300,500,1000].map(n=>`<button class="btn${n===state.target?" primary":""}" data-target="${n}">${fmt(n)}</button>`).join("")}</div>
-    <div class="field"><label>Custom target (1–10,000)</label><input id="customTarget" type="number" inputmode="numeric" min="1" max="10000" value="${state.target}"></div>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="setCustom">Set target</button></div>`);
+    <div class="field"><label>${t("customTarget")}</label><input id="customTarget" type="number" inputmode="numeric" min="1" max="10000" value="${state.target}"></div>
+    <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="setCustom">${t("setTarget")}</button></div>`);
   $("setCustom").onclick=()=>{if(setTarget($("customTarget").value))closeSheet()};
 }
 function settingsSheet(){
-  openSheet(`<h2>Personalise your space</h2>
-    <div class="field"><label>Gemstone</label><select id="setGem">${GEMS.map(g=>`<option value="${g}">${GEM_LABEL[g]}</option>`).join("")}</select></div>
-    <div class="field"><label>Appearance</label><select id="setApp"><option value="dark">Night</option><option value="light">Light</option></select></div>
-    <label class="check"><input type="checkbox" id="setHaptics"> Haptic feedback</label>
-    <label class="check"><input type="checkbox" id="setSound"> Soft counting sound</label>
-    <label class="check"><input type="checkbox" id="setMotion"> Rich animations</label>
-    <label class="check"><input type="checkbox" id="setAwake"> Keep screen awake while counting</label>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveSettings">Save</button></div>`);
-  $("setGem").value=state.gem;$("setApp").value=state.appearance;
+  const chk=(id,k)=>`<label class="check"><input type="checkbox" id="${id}"> ${t(k)}</label>`;
+  openSheet(`<h2>${t("setTitle")}</h2>
+    <div class="field"><label>${t("s_lang")}</label><select id="setLang"><option value="en">English</option><option value="ms">Bahasa Melayu</option><option value="ar">العربية</option></select></div>
+    <div class="field"><label>${t("s_gem")}</label><select id="setGem">${GEMS.map(g=>{const r=RARE.find(x=>x.id===g),ok=owned(g);return`<option value="${g}"${ok?"":" disabled"}>${t("g_"+g)}${ok?"":" 🔒 "+fmt(r.at)}</option>`}).join("")}</select></div>
+    <div class="field"><label>${t("s_app")}</label><select id="setApp"><option value="dark">${t("s_night")}</option><option value="light">${t("s_light")}</option></select></div>
+    <div class="field"><label>${t("s_quality")}</label><select id="setQ"><option value="auto">${t("q_auto")}</option><option value="high">${t("q_high")}</option><option value="lite">${t("q_lite")}</option></select></div>
+    ${chk("setHaptics","s_haptics")}${chk("setSound","s_sound")}${chk("setMotion","s_motion")}${chk("setAwake","s_awake")}${chk("setTapAny","s_tapAny")}
+    ${chk("setHf","s_hf")}<p class="sub" style="margin:-6px 0 8px">${t("s_hfHint")}</p>
+    ${chk("setDim","s_dim")}${chk("setBig","s_big")}${chk("setHc","s_hc")}
+    <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="saveSettings">${t("save")}</button></div>`);
+  $("setLang").value=state.lang;$("setGem").value=state.gem;$("setApp").value=state.appearance;$("setQ").value=state.quality;
   $("setHaptics").checked=state.haptics;$("setSound").checked=state.sound;$("setMotion").checked=state.animation;$("setAwake").checked=state.awake;
+  $("setTapAny").checked=state.tapAnywhere;$("setHf").checked=state.handsfree;$("setDim").checked=state.dimmer;$("setBig").checked=state.big;$("setHc").checked=state.hc;
   $("saveSettings").onclick=()=>{
-    state.gem=$("setGem").value;state.appearance=$("setApp").value;state.haptics=$("setHaptics").checked;
-    state.sound=$("setSound").checked;state.animation=$("setMotion").checked;state.awake=$("setAwake").checked;
-    applyTheme();refreshMaterials();updateCount();persist();closeSheet();toast("Preferences saved");
+    const oldQ=state.quality,oldBig=state.big;
+    state.lang=$("setLang").value;state.gem=$("setGem").value;state.appearance=$("setApp").value;state.quality=$("setQ").value;
+    state.haptics=$("setHaptics").checked;state.sound=$("setSound").checked;state.animation=$("setMotion").checked;state.awake=$("setAwake").checked;
+    state.tapAnywhere=$("setTapAny").checked;state.dimmer=$("setDim").checked;state.big=$("setBig").checked;state.hc=$("setHc").checked;
+    if(state.quality==="auto"&&oldQ!=="auto"){autoLite=false;state.autoLite=false}
+    const hf=$("setHf").checked;if(hf!==!!state.handsfree||(hf&&!hfAudio))setHandsFree(hf);
+    applyLang();applyTheme();refreshMaterials();if(state.big!==oldBig){L=null;requestRender(true)}
+    persist();closeSheet();toast(t("saved"));
   };
 }
 function historySheet(){
   const s=state.sessions.slice(0,30);
-  openSheet(`<h2>Session history</h2><p class="sub">Stored privately on this device · Lifetime ${fmt(state.lifetime)} · Sessions completed ${fmt(state.completed)}</p>
-    ${s.length?s.map(x=>`<div class="row"><div><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString()} · ${x.completed?"Completed":"Unfinished"}</small></div><div style="text-align:right"><b>${fmt(x.count)}</b><small>${Math.floor(x.seconds/60)}m ${x.seconds%60}s</small></div></div>`).join(""):'<p class="sub">No saved sessions yet. Finished sessions will appear here.</p>'}
-    <div class="acts"><button class="btn" data-close>Close</button><button class="btn" id="exportBtn">Export data</button></div>`);
-  $("exportBtn").onclick=()=>{
-    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));
-    a.download="noor-dhikr-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast("Backup exported");
+  openSheet(`<h2>${t("histTitle")}</h2><p class="sub">${t("histSub")} · ${t("lifetime")} ${fmt(state.lifetime)} · ${t("sessionsDone")} ${fmt(state.completed)}</p>
+    ${s.length?s.map(x=>`<div class="row"><div><b>${esc(x.name)}</b><small>${new Date(x.at).toLocaleString(LOC())} · ${x.completed?t("completed"):t("unfinished")}</small></div><div class="end"><b>${fmt(x.count)}</b><small>${fmt(Math.floor(x.seconds/60))}m ${fmt(x.seconds%60)}s</small></div></div>`).join(""):`<p class="sub">${t("noSessions")}</p>`}
+    <div class="acts"><button class="btn" data-go="backup">${t("m_backup")}</button><button class="btn" data-close>${t("close")}</button></div>`);
+}
+function backupSheet(){
+  const last=state.lastBackup?new Date(state.lastBackup).toLocaleDateString(LOC(),{year:"numeric",month:"short",day:"numeric"}):t("bkNever");
+  openSheet(`<h2>${t("bkTitle")}</h2><p class="sub">${t("bkSub")}</p>
+    <div class="row"><div>${t("bkLast")}</div><div class="end"><b>${last}</b></div></div>
+    <div class="stack"><button class="btn" id="bkExport">${t("bkExport")}</button>${navigator.canShare?`<button class="btn" id="bkShare">${t("bkShare")}</button>`:""}<button class="btn" id="bkImport">${t("bkImport")}</button></div>
+    <p class="sub" style="margin-top:14px">${t("bkCodeHint")}</p>
+    <div class="stack"><button class="btn" id="bkCopy">${t("bkCopy")}</button></div>
+    <div class="field"><label>${t("bkPaste")}</label><textarea id="bkCode" dir="ltr" placeholder="N1:…"></textarea></div>
+    <div class="acts"><button class="btn" data-close>${t("close")}</button><button class="btn primary" id="bkApply">${t("bkRestore")}</button></div>`);
+  $("bkExport").onclick=downloadBackup;
+  if($("bkShare"))$("bkShare").onclick=shareBackup;
+  $("bkImport").onclick=pickBackupFile;
+  $("bkCopy").onclick=async()=>{
+    const code=await encodeCode(payload());
+    try{await navigator.clipboard.writeText(code);markBackup();toast(t("bkCopied"))}
+    catch(e){$("bkCode").value=code;$("bkCode").select();toast(t("bkCodeShown"))}
   };
+  $("bkApply").onclick=async()=>{try{applyImported(await decodeCode($("bkCode").value))}catch(e){toast(t("bkBad"))}};
 }
 function addDhikrSheet(){
-  openSheet(`<h2>Create your dhikr</h2>
-    <div class="field"><label>Name</label><input id="newName" placeholder="e.g. My favourite dhikr"></div>
-    <div class="field"><label>Arabic (optional)</label><input id="newArabic" dir="rtl" placeholder="النص العربي"></div>
-    <div class="field"><label>Transliteration (optional)</label><input id="newTrans"></div>
-    <div class="field"><label>Meaning / translation</label><input id="newMeaning"></div>
-    <div class="field"><label>Category</label><select id="newCat"><option>Tasbih</option><option>Istighfar</option><option>Tahlil</option><option>Selawat</option><option>Dua</option></select></div>
-    <div class="field"><label>Suggested target</label><input id="newTarget" type="number" min="1" max="10000" value="33"></div>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="createDhikr">Add dhikr</button></div>`);
+  openSheet(`<h2>${t("cTitle")}</h2>
+    <div class="field"><label>${t("f_name")}</label><input id="newName"></div>
+    <div class="field"><label>${t("f_ar")}</label><input id="newArabic" dir="rtl" placeholder="النص العربي"></div>
+    <div class="field"><label>${t("f_tr")}</label><input id="newTrans"></div>
+    <div class="field"><label>${t("f_mean")}</label><input id="newMeaning"></div>
+    <div class="field"><label>${t("f_src")}</label><input id="newRef"></div>
+    <div class="field"><label>${t("f_cat")}</label><select id="newCat">${["Tasbih","Istighfar","Tahlil","Selawat","Dua"].map(c=>`<option value="${c}">${t("c_"+c)}</option>`).join("")}</select></div>
+    <div class="field"><label>${t("f_target")}</label><input id="newTarget" type="number" min="1" max="10000" value="33"></div>
+    <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="createDhikr">${t("addDhikr")}</button></div>`);
   $("createDhikr").onclick=()=>{
-    const name=$("newName").value.trim();if(!name){toast("Please enter a name.");return}
-    const d={id:"custom_"+Date.now(),name,ar:$("newArabic").value.trim(),tr:$("newTrans").value.trim(),en:$("newMeaning").value.trim(),cat:$("newCat").value,
+    const name=$("newName").value.trim();if(!name){toast(t("enterName"));return}
+    const d={id:"custom_"+Date.now(),name,ar:$("newArabic").value.trim(),tr:$("newTrans").value.trim(),en:$("newMeaning").value.trim(),ref:$("newRef").value.trim(),cat:$("newCat").value,
       target:Math.max(1,Math.min(10000,Number($("newTarget").value)||33)),custom:true};
     state.custom.push(d);persist();closeSheet();selectDhikr(d.id);
   };
 }
 function journalSheet(){
-  openSheet(`<h2>Reflection journal</h2><p class="sub">A private space for your intentions and reflections. Notes stay on this device.</p>
-    <div class="field"><label>Your reflection</label><textarea id="journalText" placeholder="What would you like to reflect on today?"></textarea></div>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveJournal">Save reflection</button></div>
-    <div style="margin-top:14px">${state.journal.slice(0,8).map(j=>`<div class="row"><div>${esc(j.text)}<small>${new Date(j.at).toLocaleString()}</small></div></div>`).join("")}</div>`);
+  openSheet(`<h2>${t("jTitle")}</h2><p class="sub">${t("jSub")}</p>
+    <div class="field"><label>${t("jYour")}</label><textarea id="journalText" placeholder="${esc(t("jPh"))}"></textarea></div>
+    <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="saveJournal">${t("jSave")}</button></div>
+    <div style="margin-top:14px">${state.journal.slice(0,8).map(j=>`<div class="row"><div>${esc(j.text)}<small>${new Date(j.at).toLocaleString(LOC())}</small></div></div>`).join("")}</div>`);
   $("saveJournal").onclick=()=>{
-    const text=$("journalText").value.trim();if(!text){toast("Write a reflection first.");return}
-    state.journal.unshift({text,at:new Date().toISOString()});persist();closeSheet();toast("Reflection saved privately");
+    const text=$("journalText").value.trim();if(!text){toast(t("jFirst"));return}
+    state.journal.unshift({text,at:new Date().toISOString()});persist();closeSheet();toast(t("jSaved"));
   };
 }
 function goalSheet(){
-  openSheet(`<h2>Daily dhikr goal</h2><p class="sub">Choose a gentle personal target. You can change it anytime. Today: ${fmt(todayCount())} / ${fmt(state.dailyGoal)}</p>
-    <div class="field"><label>Repetitions per day</label><input id="goalInput" type="number" min="1" max="100000" value="${state.dailyGoal}"></div>
-    <div class="acts"><button class="btn" data-close>Cancel</button><button class="btn primary" id="saveGoal">Save goal</button></div>`);
+  openSheet(`<h2>${t("gTitle")}</h2><p class="sub">${t("gSub")} ${t("today")}: ${fmt(todayCount())} / ${fmt(state.dailyGoal)}</p>
+    <div class="field"><label>${t("gReps")}</label><input id="goalInput" type="number" min="1" max="100000" value="${state.dailyGoal}"></div>
+    <div class="acts"><button class="btn" data-close>${t("cancel")}</button><button class="btn primary" id="saveGoal">${t("gSave")}</button></div>`);
   $("saveGoal").onclick=()=>{state.dailyGoal=Math.max(1,Math.min(100000,Number($("goalInput").value)||100));persist();updateCount();closeSheet()};
 }
-function collectionSheet(){
-  const ms=[100,500,1000,5000,10000,50000];
-  openSheet(`<h2>Gemstone collection</h2><p class="sub">Personal milestones are simply keepsakes of your consistency. Lifetime count: ${fmt(state.lifetime)}</p>
-    <div class="gemgrid">${ms.map(n=>{const on=state.lifetime>=n;return`<div class="gc"><div style="color:${on?"var(--gold2)":"var(--muted)"}">${on?"✧":"◇"}</div><b>${fmt(n)} counts</b><br><small>${on?"Unlocked":"Not yet reached"}</small></div>`}).join("")}</div>
-    <div class="acts"><button class="btn" data-close>Close</button></div>`);
-}
 function journeySheet(){
-  openSheet(`<h2>A gentle daily journey</h2><p class="sub">A suggested routine to help organise remembrance. This is a flexible personal aid, not a prescribed schedule.</p>
-    <div class="row"><div><b>Morning remembrance</b><small>Choose a morning adhkar collection that you know and trust.</small></div><span>☀</span></div>
-    <div class="row"><div><b>After-prayer remembrance</b><small>Use the dhikr library to keep track of your chosen post-prayer adhkar.</small></div><span>◈</span></div>
-    <div class="row"><div><b>Evening remembrance</b><small>Make space for a calm evening routine at your own pace.</small></div><span>☾</span></div>
-    <div class="acts"><button class="btn primary" data-close>Understood</button></div>`);
+  openSheet(`<h2>${t("jyTitle")}</h2><p class="sub">${t("jySub")}</p>
+    <div class="row"><div><b>${t("jy1")}</b><small>${t("jy1d")}</small></div><span>☀</span></div>
+    <div class="row"><div><b>${t("jy2")}</b><small>${t("jy2d")}</small></div><span>◈</span></div>
+    <div class="row"><div><b>${t("jy3")}</b><small>${t("jy3d")}</small></div><span>☾</span></div>
+    <div class="acts"><button class="btn primary" data-close>${t("understood")}</button></div>`);
+}
+function boxSheet(){
+  const tile=g=>{
+    const ok=owned(g),r=RARE.find(x=>x.id===g),m=g==="mixed";
+    const art=m?`<div class="mix">${ownedGems().slice(0,5).map(x=>`<svg viewBox="0 0 100 100" class="m-${x}"><use href="#g-${x}"/></svg>`).join("")}</div>`
+      :`<svg viewBox="0 0 100 100" class="m-${g}"><use href="#g-${g}"/></svg>`;
+    return`<button class="jb${g===state.gem?" on":""}${ok?"":" lock"}" data-gemset="${g}"${ok?"":" disabled"}>${art}<b>${t("g_"+g)}</b><small>${ok?(g===state.gem?t("inUse"):"&nbsp;"):t("unlocksAt")+" "+fmt(r.at)+" "+t("counts")}</small></button>`;
+  };
+  const nxt=RARE.find(r=>!state.owned.includes(r.id));
+  openSheet(`<h2>${t("boxTitle")}</h2><p class="sub">${t("boxSub")}</p>
+    ${nxt?`<div class="mini"><i style="width:${Math.min(100,state.lifetime/nxt.at*100)}%"></i></div><p class="sub" style="margin-top:6px">${t("g_"+nxt.id)} · ${fmt(state.lifetime)} / ${fmt(nxt.at)}</p>`:""}
+    <div class="boxgrid">${GEMS.map(tile).join("")}</div>
+    <div class="acts"><button class="btn" data-close>${t("close")}</button></div>`);
+}
+function heatmapHTML(weeks){
+  const now=new Date(),dow=(now.getDay()+6)%7,start=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((weeks-1)*7+dow));
+  let cells="";
+  for(let i=0;i<weeks*7;i++){
+    const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);if(d>now)break;
+    const k=d.toLocaleDateString("en-CA"),v=state.daily[k]||0,f=v/state.dailyGoal;
+    const lv=v<=0?0:f<.25?1:f<.5?2:f<1?3:4;
+    cells+=`<i class="h${lv}${k===todayKey()?" today":""}" title="${d.toLocaleDateString(LOC(),{month:"short",day:"numeric"})} · ${fmt(v)}"></i>`;
+  }
+  return`<div class="heat" style="--wk:${weeks}">${cells}</div>`;
+}
+function progressSheet(){
+  const s=streaks();
+  openSheet(`<h2>${t("pgTitle")}</h2><p class="sub">${t("pgNote")}</p>
+    <div class="tiles"><div class="tile"><b>${fmt(s.cur)} <em>${t("pgDays")}</em></b><small>${t("pgCur")}</small></div><div class="tile"><b>${fmt(s.best)} <em>${t("pgDays")}</em></b><small>${t("pgBest")}</small></div><div class="tile"><b>${fmt(weekTotal())}</b><small>${t("pgWeek")}</small></div></div>
+    ${heatmapHTML(15)}
+    <div class="legend"><small>${t("pgLess")}</small><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><small>${t("pgMore")}</small></div>
+    <div class="row"><div>${t("today")}</div><div class="end"><b>${fmt(todayCount())} / ${fmt(state.dailyGoal)}</b></div></div>
+    <div class="row"><div>${t("lifetime")}</div><div class="end"><b>${fmt(state.lifetime)}</b></div></div>
+    <div class="acts"><button class="btn" data-go="goal">${t("m_goal")}</button><button class="btn" data-close>${t("close")}</button></div>`);
+}
+/* routines */
+let draft=null;
+function routinesSheet(){
+  const act=routineObj();
+  openSheet(`<h2>${t("rtTitle")}</h2><p class="sub">${t("rtSub")}</p>
+    ${allRoutines().map(r=>`<div class="rcard"><div class="rt"><b>${esc(r.name)}</b><small>${r.steps.map(s=>esc(dName(s[0]))+" "+fmt(s[1])).join(" · ")}</small></div><div class="racts">${r.builtin?"":`<button class="btn" data-del="${r.id}">${t("delete")}</button>`}<button class="btn primary" data-start="${r.id}">${t("rtStart")}</button></div></div>`).join("")}
+    ${act?`<button class="btn" data-go="leaveRout" style="width:100%;margin-top:10px">${t("rtLeave")}</button>`:""}
+    <div class="acts"><button class="btn" data-go="routBuild">${t("rtNew")}</button><button class="btn" data-close>${t("close")}</button></div>`);
+}
+function readDraft(){
+  draft.name=$("rbName").value;
+  draft.steps=[...document.querySelectorAll("#rbRows .rbrow")].map(r=>[r.querySelector("select").value,Math.max(1,Math.min(10000,Number(r.querySelector("input").value)||33))]);
+}
+function routBuilder(){
+  if(!draft)draft={name:"",steps:[["sub",33],["hamd",33],["akbar",34]]};
+  openSheet(`<h2>${t("rtBuild")}</h2>
+    <div class="field"><label>${t("rtName")}</label><input id="rbName" value="${esc(draft.name)}"></div>
+    <div id="rbRows">${draft.steps.map((s,i)=>`<div class="rbrow"><select>${allDhikr().map(d=>`<option value="${d.id}"${d.id===s[0]?" selected":""}>${esc(d.name)}</option>`).join("")}</select><input type="number" min="1" max="10000" value="${s[1]}"><button class="ib" data-rbdel="${i}" aria-label="${t("delete")}">✕</button></div>`).join("")}</div>
+    <div class="acts" style="justify-content:flex-start"><button class="btn" id="rbAdd">${t("rtAdd")}</button></div>
+    <div class="acts"><button class="btn" data-go="routines">${t("cancel")}</button><button class="btn primary" id="rbSave">${t("rtSave")}</button></div>`);
+  $("rbAdd").onclick=()=>{readDraft();if(draft.steps.length<8)draft.steps.push(["sub",33]);routBuilder()};
+  $("rbSave").onclick=()=>{
+    readDraft();const name=draft.name.trim();if(!name){toast(t("enterName"));return}
+    state.routines.push({id:"rt_"+Date.now(),name,steps:draft.steps});draft=null;persist();routinesSheet();
+  };
 }
 const go={
-  library:()=>librarySheet(activeCat),goal:goalSheet,journey:journeySheet,journal:journalSheet,collection:collectionSheet,
-  history:historySheet,settings:settingsSheet,addDhikr:addDhikrSheet,
-  fullscreen:()=>{closeSheet();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>toast("Full screen isn't available here — use Add to Home Screen."))},
+  library:()=>librarySheet(activeCat),routines:()=>{draft=null;routinesSheet()},progress:progressSheet,goal:goalSheet,journey:journeySheet,journal:journalSheet,
+  box:boxSheet,history:historySheet,backup:backupSheet,settings:settingsSheet,addDhikr:addDhikrSheet,routBuild:routBuilder,
+  leaveRout:()=>{state.routine=null;persist();updateCount();toast(t("rtEnded"));routinesSheet()},
+  fullscreen:()=>{closeSheet();const d=document.documentElement;(d.requestFullscreen?d.requestFullscreen():Promise.reject()).catch(()=>toast(t("fsNA")))},
   install:()=>{closeSheet();if(deferredInstall){deferredInstall.prompt();deferredInstall=null}}
 };
 
@@ -760,31 +1323,47 @@ function bind(){
   tap.addEventListener("click",e=>{if(e.detail===0)count(undefined,true)});            // keyboard activation
   inner.addEventListener("click",e=>{const j=e.target.closest(".jewel");if(j)count(+j.dataset.i)});
   scrollEl.addEventListener("scroll",()=>requestRender(),{passive:true});
+  // "tap anywhere" counting + wake from idle dimming
+  document.addEventListener("pointerdown",e=>{
+    wakeUp();
+    if(!state.tapAnywhere||(e.button&&e.button>0))return;
+    if(e.target.closest("button,input,select,textarea,a,label,.jewel,.sc,.bd,.completion,#doneMsg"))return;
+    count(undefined,true);
+  },true);
   $("undoBtn").onclick=undo;$("resetBtn").onclick=reset;
   $("pauseBtn").onclick=()=>{state.paused=!state.paused;updateCount();persist()};
   $("finishBtn").onclick=()=>{
-    if(!state.count){toast("No counts in this session yet.");return}
-    if(state.count>=state.target){endSession(true,"Session saved");return}
-    if(confirm("Save and finish this session?"))endSession(false,"Session saved");
+    if(!state.count){toast(t("noCounts"));return}
+    if(state.count>=state.target){endSession(true,t("sessionSaved"));return}
+    if(confirm(t("confirmFinish")))endSession(false,t("sessionSaved"));
   };
   $("menuBtn").onclick=menuSheet;
   $("dhikrBtn").onclick=()=>librarySheet(activeCat);
   $("targetBtn").onclick=targetSheet;
-  $("gemBtn").onclick=()=>{state.gem=GEMS[(GEMS.indexOf(state.gem)+1)%GEMS.length];applyTheme();refreshMaterials();persist();toast(GEM_LABEL[state.gem])};
+  $("routineChip").onclick=()=>{draft=null;routinesSheet()};
+  $("gemBtn").onclick=()=>{
+    const list=[...ownedGems(),"mixed"];state.gem=list[(list.indexOf(state.gem)+1)%list.length];
+    applyTheme();refreshMaterials();persist();toast(t("g_"+state.gem));
+  };
   $("soundBtn").onclick=()=>{state.sound=!state.sound;updateCount();persist();if(state.sound)tone()};
-  $("todayMini").onclick=goalSheet;
+  $("todayMini").onclick=progressSheet;
   $("closeDone").onclick=()=>$("completion").classList.remove("show");
-  $("anotherBtn").onclick=()=>endSession(true,"A new round begins");
-  $("roundBtn").onclick=()=>endSession(true,"A new round begins");
+  $("anotherBtn").onclick=()=>endSession(true,t("newRound"));
+  $("roundBtn").onclick=()=>endSession(true,t("newRound"));
   document.addEventListener("keydown",e=>{
+    wakeUp();
     if(e.key==="Escape"){closeSheet();$("completion").classList.remove("show")}
     const tg=document.activeElement&&document.activeElement.tagName;
-    if(e.code==="Space"&&!["INPUT","TEXTAREA","SELECT","BUTTON"].includes(tg)&&!bd.classList.contains("show")&&!$("completion").classList.contains("show")){e.preventDefault();count(undefined,true)}
-    if((e.key==="z"||e.key==="Z")&&(e.ctrlKey||e.metaKey)&&!bd.classList.contains("show")){e.preventDefault();undo()}
+    const free=!["INPUT","TEXTAREA","SELECT"].includes(tg)&&!bd.classList.contains("show")&&!$("completion").classList.contains("show");
+    if(!free)return;
+    const fwd=["ArrowRight","ArrowDown","PageDown","AudioVolumeUp","MediaTrackNext"].includes(e.key)||((e.code==="Space"||e.key==="Enter")&&tg!=="BUTTON");
+    const back=["ArrowLeft","ArrowUp","PageUp","AudioVolumeDown","MediaTrackPrevious"].includes(e.key)||((e.key==="z"||e.key==="Z")&&(e.ctrlKey||e.metaKey));
+    if(fwd){e.preventDefault();count(undefined,true)}else if(back){e.preventDefault();undo()}
   });
-  mq.addEventListener&&mq.addEventListener("change",applyTheme);
+  if(mq.addEventListener)mq.addEventListener("change",applyTheme);
   new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(w!==W||h!==H){W=w;H=h;requestRender(true)}}).observe(stage);
   window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e});
+  if(state.handsfree)document.addEventListener("pointerdown",()=>setHandsFree(true),{once:true});   // audio needs one gesture per visit
 }
 
 /* ---------------- PWA (manifest + icons generated at runtime) ---------------- */
@@ -815,10 +1394,16 @@ function setupPWA(){
 }
 
 /* ---------------- init ---------------- */
-applyTheme();renderDhikr();updateCount();bind();initGrid();setupPWA();
-if(state.count>0)toast("Your previous session has been restored.");
-window.__noor={state:()=>state,active:()=>active.length,els:()=>els.size,layout:()=>L};   // handy for debugging
+if(state.routine&&!routineObj())state.routine=null;
+doneReady=state.count>=state.target;
+applyTheme();applyLang();bind();initGrid();setupPWA();sparkLoop();
+setInterval(dimTick,5000);
+if(state.count>0)toast(t("restored"));
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if(backupDue()&&state.nudgeDay!==todayKey()){state.nudgeDay=todayKey();persist();setTimeout(()=>toast(t("bkDue")),state.count>0?3400:1000)}
+window.__noor={sparkle,_els:els,state:()=>state,active:()=>active.length,els:()=>els.size,layout:()=>L,go,t,streaks,count,routineObj,startRoutine,applyLang,applyTheme,checkUnlocks,idle:ms=>{lastAct=Date.now()-ms;dimTick()},dim:()=>dimOn};   // handy for debugging
 })();
+
 </script>
 </body>
 </html>
